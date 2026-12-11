@@ -504,7 +504,12 @@ async function withDynamicPrayerTimes(schedule) {
   const staticTimes = (schedule.times || []).filter((time) => {
     const isSunsetMincha = time.prayer_type === 'mincha' && time.day_group === 'sunset';
     const isMaariv = time.prayer_type === 'maariv' && time.day_group === 'sun_thu';
-    return !isSunsetMincha && !isMaariv;
+    // A fixed weekday minyan may be valid in summer but fall after sunset in winter.
+    // Keep the saved time so it automatically returns when sunset is later again.
+    const isLateWeekdayMincha = time.prayer_type === 'mincha' && time.day_group === 'sun_thu'
+      && /^\d{2}:\d{2}$/.test(time.time_value || '')
+      && time.time_value >= dynamicTimes.earliest_sunset;
+    return !isSunsetMincha && !isMaariv && !isLateWeekdayMincha;
   });
 
   return {

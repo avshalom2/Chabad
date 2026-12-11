@@ -12,7 +12,7 @@ const readCachedSchedule = unstable_cache(
     }
     return schedule;
   },
-  ['weekly-prayer-display-v1'],
+  ['weekly-prayer-display-v2'],
   { tags: [TAG], revalidate: 60 * 60 * 24 * 7 }
 );
 

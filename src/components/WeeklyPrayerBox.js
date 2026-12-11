@@ -23,7 +23,7 @@ const groupLabels = {
 
 const displayOrder = {
   shacharit: ['sun_thu', 'friday', 'shabbat'],
-  mincha: ['sun_thu', 'friday', 'shabbat'],
+  mincha: ['sun_thu', 'sunset', 'friday', 'shabbat'],
   maariv: ['sun_thu', 'motzei_shabbat'],
 };
 
@@ -96,7 +96,7 @@ function formatUpdatedAt(value) {
   }).format(date);
 }
 
-function buildShareText(schedule, grouped, sunsetTimes) {
+function buildShareText(schedule, grouped) {
   const lines = [
     `זמני תפילה - פרשת ${schedule.parasha_name || 'השבוע'}`,
   ];
@@ -123,10 +123,6 @@ function buildShareText(schedule, grouped, sunsetTimes) {
       lines.push('', prayer.title, ...groupLines);
     }
   });
-
-  if (sunsetTimes.length) {
-    lines.push('', `${groupLabels.sunset}: ${sunsetTimes.map((time) => time.time_value).join(', ')}`);
-  }
 
   return lines.join('\n');
 }
@@ -222,13 +218,12 @@ export default function WeeklyPrayerBox({ variant } = {}) {
   if (!schedule) return null;
 
   const grouped = groupTimes(schedule.times);
-  const sunsetTimes = sortPrayerTimes(grouped.mincha?.sunset);
   const updatedTime = formatUpdatedAt(schedule.updated_at);
   const hasTimes = (schedule.times || []).length > 0;
   if (!hasTimes && !schedule.parasha_name) return null;
 
   const handleShare = async () => {
-    const text = buildShareText(schedule, grouped, sunsetTimes);
+    const text = buildShareText(schedule, grouped);
     const imageUrl = `${window.location.origin}/api/weekly-prayers/share-image`;
 
     try {
@@ -281,7 +276,7 @@ export default function WeeklyPrayerBox({ variant } = {}) {
   };
 
   const handleWhatsAppShare = () => {
-    const text = buildShareText(schedule, grouped, sunsetTimes);
+    const text = buildShareText(schedule, grouped);
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -338,16 +333,6 @@ export default function WeeklyPrayerBox({ variant } = {}) {
             );
           })}
         </div>
-
-        {sunsetTimes.length > 0 && (
-          <div className={styles.sunsetRow}>
-            <div className={styles.sunsetLabel}>
-              <span aria-hidden="true">🌇</span>
-              <span>{groupLabels.sunset}</span>
-            </div>
-            <strong>{sunsetTimes.map((time) => time.time_value).join(', ')}</strong>
-          </div>
-        )}
 
         <footer className={styles.footer}>
           <div className={styles.shareActions}>
