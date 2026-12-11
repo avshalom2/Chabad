@@ -379,6 +379,7 @@ function cachedZmanimIsCurrent(schedule, todayKey = dateKey(getIsraelDate())) {
     !schedule?.zmanim_week_start ||
     !schedule?.zmanim_week_end ||
     !schedule?.zmanim_data?.days ||
+    !schedule.zmanim_data.days.some((day) => day.date === dateKey(addDays(parseDateOnly(schedule.zmanim_week_start), 6))) ||
     !schedule?.zmanim_data?.shabbat?.parasha_name ||
     schedule?.zmanim_data?.shabbat?.source !== SHABBAT_SOURCE_VERSION ||
     schedule?.zmanim_data?.hebrew_date_range?.source !== HEBREW_DATE_SOURCE_VERSION
@@ -395,7 +396,7 @@ function cachedZmanimIsCurrent(schedule, todayKey = dateKey(getIsraelDate())) {
 async function buildWeeklyZmanimCache(baseDate = getIsraelDate()) {
   const { start, end } = getSundayToFridayRange(baseDate);
   const shabbatEnd = addDays(start, 6);
-  const dates = datesBetween(start, end);
+  const dates = datesBetween(start, shabbatEnd);
   const [days, shabbat, hebrewDateRange] = await Promise.all([
     Promise.all(dates.map(async (date) => ({
       date: dateKey(date),
@@ -468,12 +469,21 @@ async function calculateDynamicPrayerTimes(schedule) {
       getCachedSunsetMinutes(schedule, baseDate) ??
       await getSunsetMinutesFromHebcal(baseDate)
     );
-    const minchaBeforeSunset = lockedSunset - 10;
+    const weeklySunsets = await Promise.all(
+      datesBetween(baseDate, addDays(baseDate, 6)).map(async (date) => ({
+        date: dateKey(date),
+        minutes: getCachedSunsetMinutes(schedule, date) ?? await getSunsetMinutesFromHebcal(date),
+      }))
+    );
+    const earliestSunset = weeklySunsets.reduce((earliest, day) => day.minutes < earliest.minutes ? day : earliest);
+    const minchaBeforeSunset = earliestSunset.minutes - 10;
     const maariv = lockedSunset + 31;
 
     return {
       locked_sunset_date: dateKey(baseDate),
       locked_sunset: formatTimeFromMinutes(lockedSunset),
+      earliest_sunset_date: earliestSunset.date,
+      earliest_sunset: formatTimeFromMinutes(earliestSunset.minutes),
       average_sunset: formatTimeFromMinutes(lockedSunset),
       mincha_before_sunset: formatTimeFromMinutes(minchaBeforeSunset),
       maariv: formatTimeFromMinutes(maariv),
