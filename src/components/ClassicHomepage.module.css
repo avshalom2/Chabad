@@ -9,7 +9,7 @@
 .announcement { min-height: 38px; background: #501728; color: #f2e8dd; padding: 9px 5.5%; position: relative; text-align: center; font-size: 12px; letter-spacing: 1.1px; }
 .announcement i { display: inline-block; height: 12px; border-left: 1px solid #aa7e7d; margin: 0 16px; vertical-align: middle; }
 .announcement time { position: absolute; left: 5.5%; letter-spacing: 0; }
-.navigation { min-height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 20px 5.5%; border-bottom: 1px solid var(--line); position: relative; }
+.navigation { min-height: 106px; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 20px 5.5%; border-bottom: 1px solid var(--line); position: relative; background: var(--paper); color: var(--ink); font-family: var(--site-font); }
 .brand { display: flex; align-items: center; gap: 13px; color: var(--ink); flex-shrink: 0; }
 .brand > span { transform: translateY(-4px); }
 .brand strong { display: block; font-size: 32px; font-weight: 600; line-height: 1.1; }
@@ -20,6 +20,10 @@
 .desktopNav a:hover, .textLink:hover { color: var(--gold); }
 .navigation .desktopNav .storeMenu::before { content: none; }
 .storeMenu > a { padding-block: 10px; white-space: nowrap; }
+.storeMenu > a { display: inline-flex; align-items: center; }
+.storeMenu > div { background: #fff; border-color: #ddd; border-top-color: #6b1020; }
+.storeMenu > div a { display: block; padding: 0.65rem 1.1rem; color: #444; font-family: var(--site-font); font-size: 0.88rem; font-weight: 400; }
+.storeMenu > div a:hover { background: #fdf0f2; color: #6b1020; }
 .visit, .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; background: var(--wine); color: white; font-size: 15px; font-weight: 650; padding: 18px 27px; }
 .button:hover, .visit:hover { background: #72273c; }
 .donateButton { padding-block: 12px; }
@@ -114,7 +118,9 @@
   .mobileCloseButton:hover { background: #f3eeea; border-color: var(--gold); }
   .mobileNav > a, .mobileNav > div > a, .mobileNav > div > button { display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 64px; margin: 0; padding: 18px 12px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font-family: var(--site-font); font-size: 20px; font-weight: 700; line-height: 1.4; text-align: right; cursor: pointer; }
   .mobileNav > a:hover, .mobileNav > div > a:hover, .mobileNav > div > button:hover { background: #f3eeea; color: var(--wine); }
+  .mobileNav > div > div { background: var(--paper); }
   .mobileNav > div > div a { display: block; padding: 14px 24px; color: var(--wine); font-family: var(--site-font); font-size: 17px; line-height: 1.5; border-bottom: 1px solid var(--line); }
+  .mobileNav > div > div a:hover { background: #f3eeea; color: var(--wine); }
   .timesSection { display: flex; flex-direction: column; gap: 22px; padding: 22px 5%; }
   .timesIntro h1 { font-size: clamp(22px, 5.8cqi, 30px); line-height: 1.2; margin-bottom: 10px; }
   .timesIntro .eyebrow { display: none; }

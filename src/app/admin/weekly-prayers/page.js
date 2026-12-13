@@ -206,6 +206,12 @@ export default function WeeklyPrayersAdminPage() {
         </div>
       )}
 
+      {schedule.zmanim_data?.booklet?.source === 'fallback' && (
+        <div role="alert" className={`${styles.toast} ${styles.error}`}>
+          לא ניתן לקרוא את הזמנים מחוברת דבר מלכות לשבוע זה. מוצגים זמני הגיבוי המחושבים באתר. יש לבדוק את מקור הזמנים ואת הגדרות שליחת הדוא״ל.
+        </div>
+      )}
+
       <section className={styles.weekPanel}>
         <div className={styles.fieldGroup}>
           <label>שם הפרשה</label>

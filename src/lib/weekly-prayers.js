@@ -1,4 +1,6 @@
 import { getPool } from './db.js';
+import { fetchDvarMalchusTimes } from './dvar-malchus-zmanim.js';
+import { siteConfig } from './site-config.js';
 
 const ZMANIM_API_BASE_URL = 'https://www.hebcal.com/zmanim';
 const SHABBAT_API_BASE_URL = 'https://www.hebcal.com/shabbat';
@@ -379,6 +381,8 @@ function cachedZmanimIsCurrent(schedule, todayKey = dateKey(getIsraelDate())) {
     !schedule?.zmanim_week_start ||
     !schedule?.zmanim_week_end ||
     !schedule?.zmanim_data?.days ||
+    !schedule?.zmanim_data?.booklet ||
+    (schedule.zmanim_data.booklet.source === 'fallback' && /(?:fake worker|pdf\.worker)/i.test(schedule.zmanim_data.booklet.error || '')) ||
     !schedule.zmanim_data.days.some((day) => day.date === dateKey(addDays(parseDateOnly(schedule.zmanim_week_start), 6))) ||
     !schedule?.zmanim_data?.shabbat?.parasha_name ||
     schedule?.zmanim_data?.shabbat?.source !== SHABBAT_SOURCE_VERSION ||
@@ -397,13 +401,14 @@ async function buildWeeklyZmanimCache(baseDate = getIsraelDate()) {
   const { start, end } = getSundayToFridayRange(baseDate);
   const shabbatEnd = addDays(start, 6);
   const dates = datesBetween(start, shabbatEnd);
-  const [days, shabbat, hebrewDateRange] = await Promise.all([
+  const [days, shabbat, hebrewDateRange, booklet] = await Promise.all([
     Promise.all(dates.map(async (date) => ({
       date: dateKey(date),
       data: await fetchZmanimForDate(date),
     }))),
     fetchShabbatInfo(shabbatEnd),
     fetchHebrewDateRange(start, shabbatEnd),
+    fetchDvarMalchusTimes(dateKey(start)).catch((error) => ({ source: 'fallback', week_start: dateKey(start), error: String(error.message).slice(0, 300) })),
   ]);
 
   return {
@@ -418,6 +423,7 @@ async function buildWeeklyZmanimCache(baseDate = getIsraelDate()) {
       hebrew_date_range: hebrewDateRange,
       shabbat,
       days,
+      booklet,
     },
   };
 }
@@ -444,6 +450,10 @@ async function ensureWeeklyZmanimCache(schedule) {
   const cache = await buildWeeklyZmanimCache(today);
   await persistWeeklyZmanimCache(schedule.id, cache);
 
+  if (schedule.id && cache.payload.booklet.source === 'fallback') {
+    await sendBookletFailureEmail(cache.payload.booklet).catch((error) => console.error('Weekly prayer alert email failed:', error.message));
+  }
+
   return {
     ...schedule,
     zmanim_week_start: cache.weekStart,
@@ -451,6 +461,22 @@ async function ensureWeeklyZmanimCache(schedule) {
     zmanim_data: cache.payload,
     zmanim_updated_at: new Date().toISOString(),
   };
+}
+
+async function sendBookletFailureEmail(booklet) {
+  if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: `Chabad Website <${siteConfig.contact.fromEmail}>`,
+      to: [siteConfig.contact.email],
+      subject: 'תקלה בעדכון זמני התפילה מדבר מלכות',
+      text: `לא ניתן לקרוא את זמני דבר מלכות לשבוע שמתחיל בתאריך ${booklet.week_start}. האתר משתמש בחישוב הגיבוי הקיים.\nפרטי התקלה: ${booklet.error}`,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error(`Email service returned ${response.status}`);
 }
 
 function getCachedSunsetMinutes(schedule, date) {
@@ -476,17 +502,21 @@ async function calculateDynamicPrayerTimes(schedule) {
       }))
     );
     const earliestSunset = weeklySunsets.reduce((earliest, day) => day.minutes < earliest.minutes ? day : earliest);
-    const minchaBeforeSunset = earliestSunset.minutes - 10;
-    const maariv = lockedSunset + 31;
+    const booklet = schedule.zmanim_data?.booklet;
+    const hasBooklet = booklet?.source === 'dvar-malchus' && booklet.week_start === dateKey(baseDate);
+    const sourceSunset = hasBooklet ? Math.min(...booklet.sunsets) : earliestSunset.minutes;
+    const minchaBeforeSunset = sourceSunset - 10;
+    const maariv = hasBooklet ? Math.max(...booklet.nightfalls) : lockedSunset + 31;
 
     return {
       locked_sunset_date: dateKey(baseDate),
       locked_sunset: formatTimeFromMinutes(lockedSunset),
-      earliest_sunset_date: earliestSunset.date,
-      earliest_sunset: formatTimeFromMinutes(earliestSunset.minutes),
+      earliest_sunset_date: hasBooklet ? dateKey(addDays(baseDate, booklet.sunsets[0] <= booklet.sunsets[1] ? 0 : 6)) : earliestSunset.date,
+      earliest_sunset: formatTimeFromMinutes(sourceSunset),
       average_sunset: formatTimeFromMinutes(lockedSunset),
       mincha_before_sunset: formatTimeFromMinutes(minchaBeforeSunset),
       maariv: formatTimeFromMinutes(maariv),
+      source: hasBooklet ? 'dvar-malchus' : 'fallback',
     };
   } catch (error) {
     console.error('Error calculating dynamic weekly prayer times:', error);

@@ -20,7 +20,10 @@ function categoryHref(category) {
 
 export default function ClassicHomepageHeader({ showStoreMenu = false }) {
   const pathname = usePathname();
-  const servicesHref = pathname === '/' || pathname === '/homepage-preview' ? '#classic-services' : '/#classic-services';
+  const homeSectionHref = (id) => `${pathname === '/' || pathname === '/homepage-preview' ? '' : '/'}#${id}`;
+  const servicesHref = homeSectionHref('classic-services');
+  const learningHref = homeSectionHref('classic-learning');
+  const contactHref = homeSectionHref('classic-contact');
   const [date, setDate] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [store, setStore] = useState(null);
@@ -61,7 +64,6 @@ export default function ClassicHomepageHeader({ showStoreMenu = false }) {
     return () => clearInterval(timer);
   }, []);
   const serviceLinks = (className) => services.map(service => <Link key={service.id} href={`/articles/${service.slug}`} className={className}>{service.title}</Link>);
-  const learningHref = learning ? categoryHref(learning) : '/category/לימוד-ויהדות';
   const learningLinks = (className) => learning?.subs?.map(sub => <Link key={sub.id} href={categoryHref(sub)} className={className}>{sub.name}</Link>);
   const nav = (mobile = false) => <>
     {mobile ? <div>
@@ -78,7 +80,7 @@ export default function ClassicHomepageHeader({ showStoreMenu = false }) {
       <Link href={learningHref}>לימוד יהדות</Link>
       {!!learning?.subs?.length && <div className={navigationStyles.dropdown}>{learningLinks(navigationStyles.subLink)}</div>}
     </div>}
-    <Link href="/contact">צור קשר</Link></>;
+    <Link href={contactHref}>צור קשר</Link></>;
   const storeHref = store ? categoryHref(store) : '/category/store';
   const storeLinks = store?.subs?.map(sub => <Link key={sub.id} href={categoryHref(sub)} className={navigationStyles.subLink}>{sub.name}</Link>);
   return <div data-classic-header>

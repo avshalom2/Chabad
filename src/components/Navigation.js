@@ -112,6 +112,7 @@ export default function Navigation() {
                   {parent.subs && parent.subs.length > 0 ? (
                     <button
                       className={styles.mobileParentButton}
+                      aria-expanded={expandedParent === parent.id}
                       onClick={() => toggleMobileParent(parent.id)}
                     >
                       {parent.name}

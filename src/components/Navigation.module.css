@@ -66,6 +66,26 @@
   color: #d09090;
 }
 
+/* Show the indicator only for entries that actually have a submenu. */
+.menuItem:has(> .dropdown) > a::after,
+.mobileParentButton[aria-expanded]::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  margin-inline-start: 10px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+  vertical-align: middle;
+}
+
+.mobileParentButton[aria-expanded='true']::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
 /* Dropdown submenu */
 .dropdown {
   position: absolute;
