@@ -1,6 +1,6 @@
 import { changePassword, getUserByEmail, passwordNeedsUpgrade, verifyPassword } from '@/lib/users.js';
-import { createSession } from '@/lib/sessions.js';
-import { headers, cookies } from 'next/headers';
+import { createLoginChallenge } from '@/lib/login-verification.js';
+import { cookies } from 'next/headers';
 
 export async function POST(request) {
   try {
@@ -45,35 +45,16 @@ export async function POST(request) {
       await changePassword(user.id, password);
     }
 
-    // Get client IP
-    const headersList = await headers();
-    const ipAddress = headersList.get('x-forwarded-for') || headersList.get('x-real-ip') || 'unknown';
-    const userAgent = headersList.get('user-agent') || 'unknown';
-
-    // Create server-side session
-    const sessionId = await createSession(user.id, ipAddress, userAgent);
-
-    // Set session cookie
+    const token = await createLoginChallenge(user);
     const cookieStore = await cookies();
-    cookieStore.set('session_id', sessionId, {
+    cookieStore.set('login_challenge', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      sameSite: 'strict',
+      maxAge: 60 * 10,
       path: '/',
     });
-
-    // Create response with user data
-    return Response.json({
-      success: true,
-      user: {
-        id: user.id,
-        email: user.email,
-        username: user.username,
-        display_name: user.display_name,
-        access_level: user.access_level,
-      },
-    });
+    return Response.json({ verificationRequired: true });
   } catch (error) {
     console.error('❌ Login error:', error);
     return Response.json(

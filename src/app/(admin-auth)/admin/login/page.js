@@ -7,6 +7,8 @@ export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [verification, setVerification] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -16,10 +18,10 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(verification ? '/api/auth/verify-login' : '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(verification ? { code } : { email, password }),
       });
 
       const data = await res.json();
@@ -30,10 +32,15 @@ export default function LoginPage() {
         return;
       }
 
-      // Login successful. Refresh so server components see the new session cookie.
+      if (!verification) {
+        setPassword('');
+        setVerification(true);
+        setLoading(false);
+        return;
+      }
       router.replace('/admin');
       router.refresh();
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.');
       setLoading(false);
     }
@@ -43,12 +50,12 @@ export default function LoginPage() {
     <div className={styles.loginContainer}>
       <div className={styles.loginBox}>
         <h1>Chabad Admin</h1>
-        <p className={styles.subtitle}>Content Management System</p>
+        <p className={styles.subtitle}>{verification ? 'קוד אימות נשלח לכתובת האימייל שלך. הקוד תקף ל־10 דקות.' : 'Content Management System'}</p>
 
         <form onSubmit={handleLogin} className={styles.loginForm}>
           {error && <div className={styles.error}>{error}</div>}
 
-          <div className={styles.formGroup}>
+          {!verification && <><div className={styles.formGroup}>
             <label htmlFor="email">Email</label>
             <input
               id="email"
@@ -72,15 +79,21 @@ export default function LoginPage() {
               required
               disabled={loading}
             />
-          </div>
+          </div></>}
+
+          {verification && <div className={styles.formGroup}>
+            <label htmlFor="code">קוד אימות</label>
+            <input id="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} required disabled={loading} />
+          </div>}
 
           <button
             type="submit"
             disabled={loading}
             className={styles.submitBtn}
           >
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? 'נא להמתין...' : verification ? 'אימות וכניסה' : 'שליחת קוד אימות'}
           </button>
+          {verification && <button type="button" onClick={() => { setVerification(false); setCode(''); setError(''); }} disabled={loading}>חזרה לכניסה ושליחת קוד חדש</button>}
         </form>
       </div>
     </div>

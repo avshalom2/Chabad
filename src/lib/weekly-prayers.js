@@ -465,12 +465,13 @@ async function ensureWeeklyZmanimCache(schedule) {
 
 async function sendBookletFailureEmail(booklet) {
   if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured');
+  const recipients = [...new Set([siteConfig.contact.email, process.env.SYS_EMAIL?.trim()].filter(Boolean))];
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: `Chabad Website <${siteConfig.contact.fromEmail}>`,
-      to: [siteConfig.contact.email],
+      to: recipients,
       subject: 'תקלה בעדכון זמני התפילה מדבר מלכות',
       text: `לא ניתן לקרוא את זמני דבר מלכות לשבוע שמתחיל בתאריך ${booklet.week_start}. האתר משתמש בחישוב הגיבוי הקיים.\nפרטי התקלה: ${booklet.error}`,
     }),
