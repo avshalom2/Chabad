@@ -1,6 +1,7 @@
 import { getCurrentUserSession } from '@/lib/auth-session.js';
 import { changePassword, getUserByEmail } from '@/lib/users.js';
 import { deleteAllUserSessions } from '@/lib/sessions.js';
+import { invalidateLoginChallenges } from '@/lib/login-verification.js';
 
 export async function POST(request) {
   try {
@@ -39,6 +40,7 @@ export async function POST(request) {
     }
 
     await changePassword(user.id, newPassword);
+    await invalidateLoginChallenges(user.id);
     await deleteAllUserSessions(user.id);
 
     return Response.json({

@@ -5,7 +5,7 @@ dotenv.config({ path: '.env.local' });
 
 const pool = new Pool({
   connectionString: process.env.PG_CONNECTION_STRING || process.env.DATABASE_URL,
-  ssl: process.env.PG_SSLMODE === 'require' ? { rejectUnauthorized: false } : false,
+  ssl: process.env.PG_SSLMODE === 'require' ? { rejectUnauthorized: true } : undefined,
 });
 
 export default pool;

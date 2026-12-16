@@ -1,5 +1,7 @@
 import { changePassword, getAccessLevels, getUserById, updateUser } from '@/lib/users.js';
 import { getCurrentUserSession } from '@/lib/auth-session.js';
+import { deleteAllUserSessions } from '@/lib/sessions.js';
+import { invalidateLoginChallenges } from '@/lib/login-verification.js';
 
 async function requireAdmin() {
   const session = await getCurrentUserSession();
@@ -42,13 +44,17 @@ export async function PATCH(request, { params }) {
         return Response.json({ error: 'לא ניתן להסיר מעצמך הרשאת מנהל' }, { status: 400 });
       }
     }
-    if (body.password && String(body.password).length < 8) {
-      return Response.json({ error: 'הסיסמה חייבת להכיל לפחות 8 תווים' }, { status: 400 });
+    if (body.password && (String(body.password).length < 12 || String(body.password).length > 1024)) {
+      return Response.json({ error: 'הסיסמה חייבת להכיל בין 12 ל־1024 תווים' }, { status: 400 });
     }
 
     await updateUser(id, fields);
     if (body.password) {
       await changePassword(id, String(body.password));
+    }
+    if (body.password || fields.email !== existing.email || fields.is_active === false || Number(fields.access_level_id) !== Number(existing.access_level_id)) {
+      await invalidateLoginChallenges(id);
+      await deleteAllUserSessions(id);
     }
     return Response.json(await getUserById(id));
   } catch (error) {

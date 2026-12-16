@@ -1,11 +1,12 @@
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRY = '7d';
 
 // ── CREATE JWT TOKEN ─────────────────────────────────────────
 export function createToken(user) {
+  if (!JWT_SECRET) throw new Error('JWT_SECRET is not configured');
   return jwt.sign(
     {
       id: user.id,
@@ -26,6 +27,7 @@ export function createToken(user) {
 
 // ── VERIFY JWT TOKEN ────────────────────────────────────────
 export function verifyToken(token) {
+  if (!JWT_SECRET) return null;
   try {
     return jwt.verify(token, JWT_SECRET);
   } catch (error) {

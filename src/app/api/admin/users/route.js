@@ -38,8 +38,8 @@ export async function POST(request) {
     if (!username || !email || !password || !Number.isInteger(accessLevelId)) {
       return Response.json({ error: 'יש למלא שם משתמש, אימייל, סיסמה ותפקיד' }, { status: 400 });
     }
-    if (password.length < 8) {
-      return Response.json({ error: 'הסיסמה חייבת להכיל לפחות 8 תווים' }, { status: 400 });
+    if (password.length < 12 || password.length > 1024) {
+      return Response.json({ error: 'הסיסמה חייבת להכיל בין 12 ל־1024 תווים' }, { status: 400 });
     }
 
     const id = await createUser({

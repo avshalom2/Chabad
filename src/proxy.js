@@ -45,12 +45,21 @@ export async function proxy(request) {
   const { pathname } = request.nextUrl;
   const isAdminApi = pathname.startsWith('/api/admin');
   const isAdminPasswordReset = pathname === '/api/auth/reset-password';
+  const isLoginApi = pathname === '/api/auth/login' || pathname === '/api/auth/verify-login';
   const isProtectedAdminApi = isAdminApi || isAdminPasswordReset;
   const isAdminPage = pathname.startsWith('/admin');
   const isLoginPage = pathname === '/admin/login';
   const requestHeaders = new Headers(request.headers);
 
   requestHeaders.set('x-admin-pathname', pathname);
+
+  if (isLoginApi) {
+    const origin = request.headers.get('origin');
+    if (request.headers.get('sec-fetch-site') === 'cross-site' || (origin && origin !== request.nextUrl.origin)) {
+      return applyAdminSecurityHeaders(NextResponse.json({ error: 'Cross-site requests are not allowed' }, { status: 403 }));
+    }
+    return applyAdminSecurityHeaders(NextResponse.next());
+  }
 
   if (isLoginPage) {
     return NextResponse.next({
@@ -118,6 +127,6 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/auth/reset-password'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/auth/reset-password', '/api/auth/login', '/api/auth/verify-login'],
 };
 

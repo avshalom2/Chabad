@@ -35,7 +35,7 @@ export async function getUsers({ activeOnly = true } = {}) {
 export async function getUserById(id) {
   const pool = await getPool();
   const result = await pool.query(
-    `SELECT u.id, u.username, u.email, u.display_name, u.is_active, u.created_at,
+    `SELECT u.id, u.username, u.email, u.display_name, u.is_active, u.created_at, u.access_level_id,
             al.name AS access_level, al.can_create, al.can_update, al.can_delete, al.can_publish
      FROM users u
      JOIN access_levels al ON al.id = u.access_level_id

@@ -1,5 +1,6 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 test('login code is required, expires after five attempts and cannot be reused', async () => {
   const challenges = new Map();
@@ -45,7 +46,7 @@ test('login code is required, expires after five attempts and cannot be reused',
   assert.equal(await consumeLoginChallenge(lockedToken, sentCode), null);
 
   const expiredToken = await createLoginChallenge({ id: 42, email: 'user@example.org' });
-  challenges.get(expiredToken).expires = new Date(0);
+  challenges.get(createHash('sha256').update(expiredToken).digest('hex')).expires = new Date(0);
   assert.equal(await consumeLoginChallenge(expiredToken, sentCode), null);
   mock.restoreAll();
 });

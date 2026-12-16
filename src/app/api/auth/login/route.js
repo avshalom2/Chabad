@@ -1,18 +1,24 @@
 import { changePassword, getUserByEmail, passwordNeedsUpgrade, verifyPassword } from '@/lib/users.js';
 import { createLoginChallenge } from '@/lib/login-verification.js';
 import { cookies } from 'next/headers';
+import { checkLoginRateLimit } from '@/lib/login-rate-limit.js';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { email, password } = body;
+    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
 
     // Validate input
-    if (!email || !password) {
+    if (!email || !password || email.length > 254 || password.length > 1024) {
       return Response.json(
         { error: 'Email and password required' },
         { status: 400 }
       );
+    }
+
+    if (!await checkLoginRateLimit(email)) {
+      return Response.json({ error: 'יותר מדי ניסיונות כניסה. יש לנסות שוב בעוד 15 דקות.' }, { status: 429, headers: { 'Retry-After': '900' } });
     }
 
     // Find user by email
@@ -27,8 +33,8 @@ export async function POST(request) {
     if (!user.password_hash) {
       console.error('Login failed: user has no password hash');
       return Response.json(
-        { error: 'User has no password set' },
-        { status: 500 }
+        { error: 'Invalid email or password' },
+        { status: 401 }
       );
     }
 

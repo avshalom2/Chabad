@@ -7,18 +7,22 @@ async function seedDatabase() {
 
     await getPool();
 
+    const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+    const password = process.env.SEED_ADMIN_PASSWORD || '';
+    if (!email || password.length < 12 || password.length > 1024) {
+      throw new Error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD (12–1024 characters) before seeding');
+    }
+
     await createUser({
       username: 'admin',
-      email: 'admin@chabad.local',
-      password: 'admin123',
+      email,
+      password,
       display_name: 'Admin User',
       access_level_id: 1,
     });
 
     console.log('Admin user created:');
-    console.log('  Email: admin@chabad.local');
-    console.log('  Password: admin123');
-    console.log('  Please change this password after first login.');
+    console.log(`  Email: ${email}`);
     console.log('Database seeded successfully.');
 
     process.exit(0);
