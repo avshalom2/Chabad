@@ -11,7 +11,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: 'כתבה לא נמצאה' };
-  return { title: article.title };
+  const description = article.short_description || article.excerpt || 'בית חב״ד הרצליה פיתוח – תוכן ופעילות לקהילה';
+  const image = article.featured_image || '/header-chabad-wordmark.png';
+  return {
+    title: article.title,
+    description,
+    openGraph: { type: 'article', title: article.title, description, images: [{ url: image }] },
+    twitter: { card: 'summary_large_image', title: article.title, description, images: [image] },
+  };
 }
 
 export default async function ArticlePage({ params }) {
