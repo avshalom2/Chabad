@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = 'בית חב״ד הרצליה פיתוח – משכית 22';
-const siteDescription = 'בית חב״ד הרצליה פיתוח: זמני תפילה, שיעורי תורה, אירועים, שירותי יהדות ופעילות לקהילה.';
+const siteTitle = 'בית חב״ד אזור התעשייה הרצליה פיתוח';
+const siteDescription = 'בית חב״ד אזור התעשייה הרצליה פיתוח: זמני תפילה, שיעורי תורה, אירועים, שירותי יהדות ופעילות לקהילה.';
 
 export const metadata = {
   metadataBase: new URL('https://chabadmaskit.org.il'),
@@ -25,7 +25,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     locale: 'he_IL',
-    siteName: 'בית חב״ד הרצליה פיתוח',
+    siteName: 'בית חב״ד אזור התעשייה הרצליה פיתוח',
     title: siteTitle,
     description: siteDescription,
     images: [{ url: '/header-chabad-wordmark.png', width: 1040, height: 510, alt: 'לוגו בית חב״ד – כל הלב לכל אחד' }],

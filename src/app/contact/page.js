@@ -32,7 +32,7 @@ export default function ContactPage() {
     <main className={`${styles.page} ${assistant.variable} ${headingAssistant.variable}`} dir="rtl">
       <div className={styles.container}>
       <section className={styles.hero}>
-        <p className={styles.eyebrow}>בית חב״ד הרצליה פיתוח · צור קשר</p>
+        <p className={styles.eyebrow}>בית חב״ד אזור התעשייה הרצליה פיתוח · צור קשר</p>
         <h1>כל שיחה מתחילה<br /><em>בדלת פתוחה.</em></h1>
         <p className={styles.intro}>שאלה, בקשה או רצון להיפגש — אנחנו כאן בשבילכם.</p>
       </section>

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: 'כתבה לא נמצאה' };
-  const description = article.short_description || article.excerpt || 'בית חב״ד הרצליה פיתוח – תוכן ופעילות לקהילה';
+  const description = article.short_description || article.excerpt || 'בית חב״ד אזור התעשייה הרצליה פיתוח – תוכן ופעילות לקהילה';
   const image = article.featured_image || '/header-chabad-wordmark.png';
   return {
     title: article.title,

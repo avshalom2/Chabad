@@ -41,12 +41,12 @@ export default function ClassicFooter({ contactEmail }) {
     </section>
     <div className={styles.bottom}>
       <div className={styles.bottomInner}>
-        <Link className={styles.brand} href="/" aria-label="בית חב״ד הרצליה פיתוח — דף הבית">
+        <Link className={styles.brand} href="/" aria-label="בית חב״ד אזור התעשייה הרצליה פיתוח — דף הבית">
           <img src="/header-ufaratzta-mark.png" alt="" width="36" height="50" />
-          <span><strong>בית חב״ד</strong><small>הרצליה פיתוח - משכית 22</small></span>
+          <span><strong>בית חב״ד</strong><small>אזור התעשייה הרצליה פיתוח - משכית 22</small></span>
         </Link>
         <p className={styles.motto}>פותחים את הדלת. פותחים את הלב.</p>
-        <p className={styles.copyright}>© בית חב״ד הרצליה פיתוח · יחי המלך המשיח</p>
+        <p className={styles.copyright}>© בית חב״ד אזור התעשייה הרצליה פיתוח · יחי המלך המשיח</p>
       </div>
     </div>
   </footer>;

@@ -39,7 +39,7 @@ export default function Header() {
         <Link href="/" className={styles.logo}>
           <div className={styles.logoContainer}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/header-chabad-logo.png" alt='בית חב"ד הרצליה פיתוח' className={styles.logoGraphic} />
+            <img src="/header-chabad-logo.png" alt='בית חב"ד אזור התעשייה הרצליה פיתוח' className={styles.logoGraphic} />
           </div>
         </Link>
 

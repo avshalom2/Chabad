@@ -84,9 +84,9 @@ export default function ClassicHomepageHeader({ showStoreMenu = false }) {
   const storeHref = store ? categoryHref(store) : '/category/store';
   const storeLinks = store?.subs?.map(sub => <Link key={sub.id} href={categoryHref(sub)} className={navigationStyles.subLink}>{sub.name}</Link>);
   return <div data-classic-header>
-    <div className={styles.announcement}><span>בית חב״ד הרצליה פיתוח <i /> פותחים את הדלת. פותחים את הלב.</span><time>{date}</time></div>
+    <div className={styles.announcement}><span>בית חב״ד אזור התעשייה הרצליה פיתוח <i /> פותחים את הדלת. פותחים את הלב.</span><time>{date}</time></div>
     <header className={styles.navigation}>
-      <Link href="/" className={styles.brand}><img className={styles.brandMark} src="/header-ufaratzta-mark.png" alt="סמל ופרצת" width="43" height="60" /><span><strong>בית חב״ד</strong><small>הרצליה פיתוח - משכית 22</small></span></Link>
+      <Link href="/" className={styles.brand}><img className={styles.brandMark} src="/header-ufaratzta-mark.png" alt="סמל ופרצת" width="43" height="60" /><span><strong>בית חב״ד</strong><small>אזור התעשייה הרצליה פיתוח - משכית 22</small></span></Link>
       <nav aria-label="ניווט דף הבית" className={styles.desktopNav}>
         {showStoreMenu && <div className={`${navigationStyles.menuItem} ${styles.storeMenu}`}>
           <Link href={storeHref}>חנות חב״ד</Link>
