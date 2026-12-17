@@ -4,7 +4,7 @@ import { completePasswordRecovery } from '@/lib/password-recovery.js';
 export async function POST(request) {
   try {
     const { code, password } = await request.json();
-    if (typeof password !== 'string' || password.length < 12 || password.length > 1024) return Response.json({ error: 'הסיסמה חייבת להכיל בין 12 ל־1024 תווים' }, { status: 400 });
+    if (typeof password !== 'string' || password.length < 8 || password.length > 1024) return Response.json({ error: 'הסיסמה חייבת להכיל בין 8 ל־1024 תווים' }, { status: 400 });
     const store = await cookies();
     const success = await completePasswordRecovery(store.get('password_recovery')?.value, String(code || '').trim(), password);
     if (!success) return Response.json({ error: 'הקוד שגוי או שפג תוקפו. לאחר חמישה ניסיונות יש לבקש קוד חדש.' }, { status: 400 });

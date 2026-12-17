@@ -24,9 +24,9 @@ export async function POST(request) {
       );
     }
 
-    if (newPassword.length < 12) {
+    if (newPassword.length < 8) {
       return Response.json(
-        { error: 'Password must be at least 12 characters' },
+        { error: 'Password must be at least 8 characters' },
         { status: 400 }
       );
     }

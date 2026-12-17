@@ -102,7 +102,7 @@ export default function UsersPage() {
               <option value="" disabled>בחירת תפקיד</option>
               {accessLevels.map((level) => <option key={level.id} value={level.id}>{level.name}</option>)}
             </select></label>
-            <label>סיסמה {editingId !== null && <small>(להשאיר ריק ללא שינוי)</small>}<input required={editingId === null} minLength={12} maxLength={1024} type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
+            <label>סיסמה {editingId !== null && <small>(להשאיר ריק ללא שינוי)</small>}<input required={editingId === null} minLength={8} maxLength={1024} type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
             {editingId !== null && <label className={styles.checkbox}><input type="checkbox" checked={form.is_active} onChange={(e) => setForm({ ...form, is_active: e.target.checked })} /> משתמש פעיל</label>}
           </div>
           <div className={styles.formActions}>

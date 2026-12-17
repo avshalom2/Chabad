@@ -44,8 +44,8 @@ export async function PATCH(request, { params }) {
         return Response.json({ error: 'לא ניתן להסיר מעצמך הרשאת מנהל' }, { status: 400 });
       }
     }
-    if (body.password && (String(body.password).length < 12 || String(body.password).length > 1024)) {
-      return Response.json({ error: 'הסיסמה חייבת להכיל בין 12 ל־1024 תווים' }, { status: 400 });
+    if (body.password && (String(body.password).length < 8 || String(body.password).length > 1024)) {
+      return Response.json({ error: 'הסיסמה חייבת להכיל בין 8 ל־1024 תווים' }, { status: 400 });
     }
 
     await updateUser(id, fields);
