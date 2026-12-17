@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import Header from '@/components/Header';
 import SiteFooter from '@/components/SiteFooter';
 
-export default function LayoutWrapper({ children }) {
+export default function LayoutWrapper({ children, contactEmail }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
@@ -17,7 +17,7 @@ export default function LayoutWrapper({ children }) {
     <>
       <Suspense fallback={null}><Header /></Suspense>
       <div style={{ flex: 1 }}>{children}</div>
-      <Suspense fallback={null}><SiteFooter /></Suspense>
+      <Suspense fallback={null}><SiteFooter contactEmail={contactEmail} /></Suspense>
     </>
   );
 }

@@ -13,13 +13,13 @@ function ContactIcon({ type }) {
   </svg>;
 }
 
-export default function ClassicFooter() {
-  const { address, phone, email, whatsappPhone } = siteConfig.contact;
+export default function ClassicFooter({ contactEmail }) {
+  const { address, phone, whatsappPhone } = siteConfig.contact;
   const whatsapp = `https://wa.me/${whatsappPhone}`;
   const contacts = [
     { type: 'location', label: 'מוזמנים לבוא', value: address, href: '/contact#contact-map' },
     { type: 'phone', label: 'נשמח לשוחח', value: phone, href: `tel:${phone}`, ltr: true },
-    { type: 'email', label: 'אפשר גם במייל', value: email, href: `mailto:${email}`, ltr: true },
+    { type: 'email', label: 'אפשר גם במייל', value: contactEmail, href: `mailto:${contactEmail}`, ltr: true },
   ];
   return <footer className={`${styles.footer} ${classicFontClasses}`} data-footer-variant="classic" dir="rtl">
     <section className={styles.contactSection} id="classic-contact" aria-labelledby="footer-contact-title">

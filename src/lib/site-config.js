@@ -1,4 +1,4 @@
-const defaultContactEmail = 'avsha12@gmail.com';
+const defaultContactEmail = 'kfar770@gmail.com';
 const defaultContactFromEmail = 'onboarding@resend.dev';
 const defaultWhatsAppPhone = '0522523430';
 const defaultContactAddress = 'משכית 22, הרצליה פיתוח';

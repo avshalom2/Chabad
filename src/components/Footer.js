@@ -5,9 +5,9 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
 
-export default function Footer() {
+export default function Footer({ contactEmail }) {
   const pathname = usePathname();
-  const { address, email, phone } = siteConfig.contact;
+  const { address, phone } = siteConfig.contact;
 
   if (pathname.startsWith('/admin') || pathname === '/login' || pathname === '/admin/login') {
     return null;
@@ -59,7 +59,7 @@ export default function Footer() {
             </div>
             <div className={styles.contactItem}>
               <span className={styles.icon}>✉️</span>
-              <span>{email}</span>
+              <span>{contactEmail}</span>
             </div>
           </div>
         </div>
