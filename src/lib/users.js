@@ -2,7 +2,7 @@ import { getPool } from './db.js';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 
 // Simple SHA-256 hash — replace with bcrypt in production for stronger security
-function hashPassword(password) {
+export function hashPassword(password) {
   const salt = randomBytes(16);
   const derivedKey = scryptSync(password, salt, 64);
   return `scrypt$${salt.toString('hex')}$${derivedKey.toString('hex')}`;

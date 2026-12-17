@@ -45,7 +45,7 @@ export async function proxy(request) {
   const { pathname } = request.nextUrl;
   const isAdminApi = pathname.startsWith('/api/admin');
   const isAdminPasswordReset = pathname === '/api/auth/reset-password';
-  const isLoginApi = pathname === '/api/auth/login' || pathname === '/api/auth/verify-login';
+  const isLoginApi = ['/api/auth/login', '/api/auth/verify-login', '/api/auth/forgot-password', '/api/auth/complete-password-recovery'].includes(pathname);
   const isProtectedAdminApi = isAdminApi || isAdminPasswordReset;
   const isAdminPage = pathname.startsWith('/admin');
   const isLoginPage = pathname === '/admin/login';
@@ -127,6 +127,6 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/auth/reset-password', '/api/auth/login', '/api/auth/verify-login'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/auth/reset-password', '/api/auth/login', '/api/auth/verify-login', '/api/auth/forgot-password', '/api/auth/complete-password-recovery'],
 };
 
