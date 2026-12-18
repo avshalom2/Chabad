@@ -196,7 +196,7 @@
   .classic .number { display: none; }
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 767px) {
   :global([data-homepage-design="body-refresh"]) .classic .grid,
   :global([data-homepage-design="classic"]) .classic .grid {
     gap: 6px !important;

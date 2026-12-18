@@ -26,9 +26,14 @@ body {
   font-family: var(--site-font);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 767px) {
   body:has([data-homepage-design="body-refresh"]),
   body:has([data-homepage-design="classic"]) { background: #0d0e15; }
+}
+
+@media (min-width: 768px) {
+  :root:has([data-homepage-design="body-refresh"]),
+  :root:has([data-homepage-design="classic"]) { color-scheme: light; }
 }
 
 h1 em, h2 em, h3 em {

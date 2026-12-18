@@ -253,7 +253,7 @@
     justify-content: space-between;
   }
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 767px) {
   :global([data-homepage-design="body-refresh"]) .card,
   :global([data-homepage-design="classic"]) .card {
     background: linear-gradient(135deg, #1b3459, #08182d 82%); color: #fbf6ec; border: 1px solid #6489c2; box-shadow: none; border-radius: 6px !important;

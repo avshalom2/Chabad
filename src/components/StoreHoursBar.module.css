@@ -86,7 +86,7 @@
   .bar.classic .inquiry { color: #641e32; border-color: #b69a60; }
   .classic .clockBox { color: #a58a50; }
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 767px) {
   :global([data-homepage-design="body-refresh"]) .bar.classic,
   :global([data-homepage-design="classic"]) .bar.classic { background: linear-gradient(135deg, #651c37, #3d1024); color: #fff5eb; border: 1px solid #b74a70; border-radius: 6px !important; box-shadow: none; }
   :global([data-homepage-design="body-refresh"]) .bar.classic .copy h2,
