@@ -2,6 +2,8 @@ import { readFile } from 'fs/promises';
 import path from 'path';
 
 import { getWeeklyPrayerSchedule } from '@/lib/weekly-prayers.js';
+import { getInitialStoreHours } from '@/lib/store-hours-cache.js';
+import { siteConfig } from '@/lib/site-config.js';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -30,12 +32,12 @@ function groupTimes(times = []) {
 function sortedTimes(groups, prayerType, dayGroup) {
   return [...(groups[`${prayerType}:${dayGroup}`] || [])]
     .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0))
-    .map((time) => time.time_value)
+    .map((time) => time.time_value ? `${time.time_value}${time.note ? ` ${time.note}` : ''}` : '')
     .filter(Boolean);
 }
 
 function formatTimes(times) {
-  return times.join(' ,');
+  return times.join(', ');
 }
 
 function dateRange(schedule) {
@@ -54,35 +56,50 @@ function textLine(text, x, y, size = 28, weight = 600, color = '#080808') {
   return `<text x="${x}" y="${y}" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-size="${size}" font-weight="${weight}" fill="${color}">${escapeXml(text)}</text>`;
 }
 
-function sectionBar(text, y, icon = '') {
+function sectionBar(text, y) {
   return `
-    <rect x="210" y="${y - 29}" width="444" height="40" fill="url(#sectionBar)"/>
-    ${icon ? textLine(icon, 502, y, 25, 500) : ''}
+    <rect x="327" y="${y - 28}" width="210" height="40" rx="12" fill="#d5d5d5"/>
     ${textLine(text, 432, y, 29, 800)}
   `;
 }
 
 async function getTemplateImageDataUri() {
-  const imagePath = path.join(process.cwd(), 'public', 'ZmaneyTfila.png');
+  const imagePath = path.join(process.cwd(), 'public', 'prayer-times-background.png');
   const image = await readFile(imagePath);
   return `data:image/png;base64,${image.toString('base64')}`;
 }
 
 export async function GET() {
-  const [schedule, templateImage] = await Promise.all([
+  const [schedule, templateImage, storeHours] = await Promise.all([
     getWeeklyPrayerSchedule(),
     getTemplateImageDataUri(),
+    getInitialStoreHours(),
   ]);
 
   const groups = groupTimes(schedule.times || []);
-  const shacharitSunThu = formatTimes(sortedTimes(groups, 'shacharit', 'sun_thu'));
-  const shacharitFriday = formatTimes(sortedTimes(groups, 'shacharit', 'friday'));
-  const minchaSunThu = formatTimes(sortedTimes(groups, 'mincha', 'sun_thu'));
-  const minchaSunset = sortedTimes(groups, 'mincha', 'sunset')[0] || '';
-  const minchaFriday = formatTimes(sortedTimes(groups, 'mincha', 'friday'));
-  const maariv = sortedTimes(groups, 'maariv', 'sun_thu')[0] || '';
   const parasha = schedule.parasha_name || 'השבוע';
   const range = dateRange(schedule);
+  const dayLabels = { sun_thu: 'א׳–ה׳', friday: 'שישי', shabbat: 'שבת', motzei_shabbat: 'מוצאי שבת', sunset: 'מנחה (לפני שקיעה)' };
+  const sections = [
+    { key: 'shacharit', title: 'שחרית', days: ['sun_thu', 'friday', 'shabbat'] },
+    { key: 'mincha', title: 'מנחה', days: ['sun_thu', 'sunset', 'friday', 'shabbat'] },
+    { key: 'maariv', title: 'ערבית', days: ['sun_thu', 'friday', 'shabbat', 'motzei_shabbat'] },
+  ].map((section) => ({ ...section, lines: section.days.flatMap((day) => {
+    const times = sortedTimes(groups, section.key, day);
+    return times.length ? [`${dayLabels[day]}: \u2066${formatTimes(times)}\u2069`] : [];
+  }) })).filter((section) => section.lines.length);
+  const rows = sections.reduce((count, section) => count + 1 + section.lines.length, 0);
+  const rowHeight = Math.min(52, 440 / Math.max(rows, 1));
+  const fontSize = Math.min(28, Math.max(18, rowHeight * 0.68));
+  let cursor = 500;
+  const prayerContent = sections.map((section) => {
+    const bar = sectionBar(section.title, cursor);
+    cursor += rowHeight;
+    const lines = section.lines.map((line) => { const result = textLine(line, 432, cursor, fontSize, 600); cursor += rowHeight; return result; });
+    return bar + lines.join('');
+  }).join('');
+  const storeDays = storeHours?.days || 'ימים א׳–ה׳';
+  const storeTime = storeHours?.hours || '10:00–19:00';
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${IMAGE_WIDTH}" height="${IMAGE_HEIGHT}" viewBox="0 0 ${IMAGE_WIDTH} ${IMAGE_HEIGHT}" direction="rtl" color-scheme="only light" style="color-scheme: only light; background: #ffffff;">
@@ -99,38 +116,25 @@ export async function GET() {
         print-color-adjust: exact;
       }
     </style>
-    <linearGradient id="sectionBar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f4f0e8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#d7d0c0" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#f4f0e8" stop-opacity="0"/>
-    </linearGradient>
   </defs>
 
   <image href="${templateImage}" x="0" y="0" width="${IMAGE_WIDTH}" height="${IMAGE_HEIGHT}" preserveAspectRatio="none"/>
 
-  <rect x="137" y="142" width="548" height="955" fill="#ffffff" opacity="0.92"/>
-  <rect x="150" y="155" width="522" height="929" fill="#ffffff" opacity="0.58"/>
+  <rect x="65" y="128" width="734" height="806" fill="#ffffff" opacity="0.86"/>
+  <rect x="0" y="1060" width="864" height="120" fill="#ffffff"/>
 
   <g font-family="Arial, sans-serif" style="font-family: Arial, sans-serif;">
-    ${textLine('ב"ה', 688, 179, 22, 500, '#927f54')}
-    ${textLine('בית חב"ד אזור התעשייה הרצליה', 432, 245, 35, 800)}
-    ${textLine("רח' משכית 22", 432, 294, 35, 800)}
-    ${textLine('(שע"י מוסדות חב"ד הרצליה (ע"ר))', 432, 330, 22, 500)}
-    ${textLine("שעות הפתיחה (בימים א' - ה'):", 432, 386, 34, 800)}
-    ${textLine('19:00 - 10:00', 432, 442, 41, 800)}
-    ${textLine(`פרשת ${parasha}${range ? ` - ${range}` : ''}`, 432, 518, 34, 800)}
-
-    ${sectionBar('שחרית', 590, '🕍')}
-    ${textLine(`א'-ה': ${shacharitSunThu}`, 432, 640, 30, 500)}
-    ${textLine(`שישי: ${shacharitFriday} בלבד`, 432, 684, 30, 500)}
-
-    ${sectionBar('מנחה', 760, '☼')}
-    ${textLine(`א'-ה': ${minchaSunThu}`, 432, 812, 30, 500)}
-    ${textLine(`מנחה (לפני שקיעה): ${minchaSunset}`, 432, 858, 30, 500)}
-    ${textLine(`שישי: ${minchaFriday} בלבד`, 432, 904, 30, 500)}
-
-    ${sectionBar('ערבית', 986, '☾')}
-    ${textLine(maariv, 432, 1036, 32, 500)}
+    ${textLine('ב״ה', 432, 38, 24, 500, '#35546a')}
+    ${textLine('בית חב״ד אזור התעשייה הרצליה פיתוח', 432, 190, 31, 800)}
+    ${textLine('רח׳ משכית 22', 432, 241, 34, 600)}
+    ${textLine('(שע״י מוסדות חב״ד הרצליה (ע״ר))', 432, 278, 21, 500)}
+    ${textLine(`שעות הפתיחה (${storeDays}):`, 432, 327, 32, 800)}
+    ${textLine(`\u2066${storeTime}\u2069`, 432, 383, 39, 800)}
+    ${textLine(`פרשת ${parasha}${range ? ` - ${range}` : ''}`, 432, 453, 32, 800)}
+    ${prayerContent}
+    ${textLine(`לפרטים – WhatsApp בלבד: \u2066${siteConfig.contact.phone}\u2069`, 432, 1095, 20, 500, '#425b6c')}
+    ${textLine(siteConfig.contact.email, 432, 1130, 20, 500, '#425b6c')}
+    ${textLine('יחי אדוננו מורנו ורבינו מלך המשיח לעולם ועד', 432, 1165, 20, 500, '#425b6c')}
   </g>
 </svg>`;
 
