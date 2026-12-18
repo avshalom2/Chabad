@@ -4,9 +4,6 @@ import { useContext, useEffect, useState } from 'react';
 import styles from './WeeklyPrayerBox.module.css';
 import { WeeklyPrayerScheduleContext } from './WeeklyPrayerScheduleProvider';
 
-const SHARE_IMAGE_WIDTH = 864;
-const SHARE_IMAGE_HEIGHT = 1212;
-
 const prayerLabels = {
   shacharit: { title: 'שחרית', icon: '🌅', tone: 'shacharit' },
   mincha: { title: 'מנחה', icon: '☀️', tone: 'mincha' },
@@ -131,33 +128,9 @@ async function createSharePngBlob(imageUrl) {
   const response = await fetch(imageUrl);
   if (!response.ok) throw new Error('Failed to load weekly prayer image');
 
-  const svgText = await response.text();
-  const svgBlob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
-  const objectUrl = URL.createObjectURL(svgBlob);
-
-  try {
-    const image = new Image();
-    const imageLoaded = new Promise((resolve, reject) => {
-      image.onload = resolve;
-      image.onerror = reject;
-    });
-
-    image.src = objectUrl;
-    await imageLoaded;
-
-    const canvas = document.createElement('canvas');
-    canvas.width = SHARE_IMAGE_WIDTH;
-    canvas.height = SHARE_IMAGE_HEIGHT;
-    const context = canvas.getContext('2d');
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-    const pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-    if (!pngBlob) throw new Error('Failed to create weekly prayer PNG');
-
-    return pngBlob;
-  } finally {
-    URL.revokeObjectURL(objectUrl);
-  }
+  const pngBlob = await response.blob();
+  if (pngBlob.type !== 'image/png' || !pngBlob.size) throw new Error('Invalid weekly prayer PNG');
+  return pngBlob;
 }
 
 async function createSharePngFile(imageUrl) {

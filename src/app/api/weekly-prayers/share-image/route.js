@@ -4,9 +4,11 @@ import path from 'path';
 import { getWeeklyPrayerSchedule } from '@/lib/weekly-prayers.js';
 import { getInitialStoreHours } from '@/lib/store-hours-cache.js';
 import { siteConfig } from '@/lib/site-config.js';
+import { prayerImageKey, readPrayerImage, savePrayerImage } from '@/lib/prayer-image-cache.js';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+export const runtime = 'nodejs';
 
 const IMAGE_WIDTH = 864;
 const IMAGE_HEIGHT = 1212;
@@ -123,7 +125,7 @@ export async function GET() {
   <rect x="65" y="128" width="734" height="806" fill="#ffffff" opacity="0.86"/>
   <rect x="0" y="1060" width="864" height="120" fill="#ffffff"/>
 
-  <g font-family="Arial, sans-serif" style="font-family: Arial, sans-serif;">
+  <g font-family="Assistant, Arial, sans-serif" style="font-family: Assistant, Arial, sans-serif;">
     ${textLine('ב״ה', 432, 38, 24, 500, '#35546a')}
     ${textLine('בית חב״ד אזור התעשייה הרצליה פיתוח', 432, 190, 31, 800)}
     ${textLine('רח׳ משכית 22', 432, 241, 34, 600)}
@@ -138,9 +140,24 @@ export async function GET() {
   </g>
 </svg>`;
 
-  return new Response(svg, {
+  // Render before the image reaches the browser, which can otherwise recolor
+  // SVG when a device or browser forces dark mode.
+  const font = await readFile(path.join(process.cwd(), 'public', 'fonts', 'Assistant.ttf'));
+  const cacheKey = prayerImageKey(svg, font);
+  let png = await readPrayerImage(cacheKey);
+  if (!png && process.platform === 'linux' && !process.env.FONTCONFIG_FILE) {
+    const fontConfigPath = path.join(process.cwd(), 'public', 'fonts', 'prayer-fonts.conf');
+    await readFile(fontConfigPath);
+    process.env.FONTCONFIG_FILE = fontConfigPath;
+  }
+  if (!png) {
+    const { default: sharp } = await import('sharp');
+    png = await sharp(Buffer.from(svg)).png().toBuffer();
+    await savePrayerImage(cacheKey, png);
+  }
+  return new Response(png, {
     headers: {
-      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Content-Type': 'image/png',
       'Cache-Control': 'no-store',
     },
   });

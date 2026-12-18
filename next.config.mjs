@@ -3,6 +3,9 @@ const nextConfig = {
   /* config options here */
   reactCompiler: true,
   serverExternalPackages: ['pdfjs-dist'],
+  outputFileTracingIncludes: {
+    '/api/weekly-prayers/share-image': ['./public/fonts/Assistant.ttf', './public/fonts/prayer-fonts.conf'],
+  },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
