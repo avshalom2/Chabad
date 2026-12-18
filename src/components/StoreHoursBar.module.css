@@ -86,9 +86,3 @@
   .bar.classic .inquiry { color: #641e32; border-color: #b69a60; }
   .classic .clockBox { color: #a58a50; }
 }
-@media (max-width: 768px) and (prefers-color-scheme: dark) {
-  .bar.classic { background: #403430; color: #f4e9dc; border-color: #806b58; border-top-color: #c2a16b; }
-  .bar.classic .copy h2, .bar.classic .hours, .bar.classic .inquiry { color: #f4e9dc; }
-  .bar.classic .copy p, .bar.classic .storeDescription { color: #d5c6b8; border-color: #806b58; }
-  .classic .clockBox { color: #d7b778; }
-}

@@ -14,11 +14,6 @@
 .heading h2 { margin: 0; color: #38262b; font-family: var(--classic-heading-font), Arial, sans-serif; font-size: clamp(28px, 4cqw, 52px); font-weight: 500; line-height: 1.25; white-space: nowrap; }
 .heading em { color: #a98a55; font-style: normal; }
 .description { max-width: 360px; margin: 0; color: #837b73; font-size: 15px; line-height: 1.7; }
-@media (prefers-color-scheme: dark) {
-  .heading h2 { color: #f4e9dc; }
-  .heading em, .eyebrow { color: #d7b778; }
-  .description { color: #cfc0b3; }
-}
 @media (max-width: 900px) {
   .heading { flex-direction: column; align-items: stretch; gap: 16px; padding-block: 24px 28px; }
   .heading h2 { font-size: clamp(16px, 5.6cqw, 42px); }

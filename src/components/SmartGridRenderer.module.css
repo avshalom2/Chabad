@@ -77,12 +77,3 @@
 
 .bodyRefresh .bodyContact > div:first-child > p:first-child { display: none; }
 @container (min-width: 761px) { .bodyRefresh .bodyContact > div:first-child h2 { font-size: clamp(34px, 3.6cqi, 52px); } .bodyRefresh .bodyContact > div:first-child h2 em { white-space: nowrap; } }
-@media (prefers-color-scheme: dark) {
-  .bodyRefresh { background: #302a28; color: #f4e9dc; }
-  .bodyOpening { background: #302a28; }
-  .bodyOpeningIntro { color: #f4e9dc; }
-  .bodyOpeningIntro .eyebrow, .bodyOpeningIntro h1 em, .bodyOpeningIntro .address { color: #d7b778; }
-  .bodyOpeningIntro > p:not(.eyebrow) { color: #cfc0b3; }
-  .bodyRefresh .bodyContact { background: #292321; --gold: #d7b778; --wine: #e2b9ad; --ink: #f4e9dc; }
-  .bodyRefresh .bodyContact > div:first-child { color: #f4e9dc; }
-}

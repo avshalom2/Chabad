@@ -81,26 +81,6 @@
 .servicesIntroHeading { max-width: 1320px; margin-inline: auto; padding: 56px 60px 34px; }
 .servicesIntroHeading .sectionHeading { margin-bottom: 0; }
 .servicesIntroHeading h2 { font-size: clamp(34px, 3.6cqi, 52px); }
-@media (prefers-color-scheme: dark) {
-  .page { --ink: #f4e9dc; --wine: #e2b9ad; --gold: #d7b778; --paper: #211d1c; --line: #55433d; color: var(--ink); }
-  .navigation, .shellHeader .navigation { background: #211d1c; }
-  .brand, .desktopNav a { color: #f4e9dc; }
-  .announcement, .statement { background: #4c1929; }
-  .timesSection, .community, .learning, .originalBody { background: #302a28; }
-  .hero { background: #292321; }
-  .communityCopy { background: #403430; }
-  .timesIntro > p:not(.eyebrow), .heroCopy > p:not(.eyebrow), .communityCopy > p:not(.eyebrow), .contact > div > p:not(.eyebrow), .description, .heroCopy small { color: #cfc0b3; }
-  .eyebrow, .page em, .textLink, .address { color: #d7b778; }
-  .button, .visit { background: #6b2539; color: #fff8ee; }
-  .button:hover, .visit:hover { background: #833a4d; }
-  .storeMenu > div, .mobileNav, .mobileNav > div > div { background: #292321; border-color: #55433d; }
-  .storeMenu > div a, .mobileNav > a, .mobileNav > div > a, .mobileNav > div > button, .mobileNav > div > div a { color: #f4e9dc; border-color: #55433d; }
-  .storeMenu > div a:hover, .mobileNav > a:hover, .mobileNav > div > a:hover, .mobileNav > div > button:hover, .mobileNav > div > div a:hover, .mobileCloseButton:hover { background: #44332f; color: #f3d49b; }
-  .menuButton, .mobileCloseButton { color: #f4e9dc; border-color: #75584d; }
-  .visit.donateButton { color: #f4e9dc; border-color: #a17b66; }
-  .visit.donateButton:hover { background: #44332f; }
-  .banners { background: #292321; }
-}
 :global(body:has([data-homepage-design="classic"]) [data-site-header]:not([data-site-header-variant="legacy"])) { display: none; }
 :global(body:has([data-homepage-design="classic"]) main) { padding-top: 0; }
 :global(body:has([data-homepage-design="body-refresh"]) [data-site-header]:not([data-site-header-variant="legacy"])) { display: none; }
