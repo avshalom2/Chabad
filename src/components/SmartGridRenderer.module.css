@@ -84,5 +84,5 @@
   .bodyOpeningIntro > p:not(.eyebrow) { color: #d6c9bc; }
   .bodyOpening :global([data-homepage-shabbat]),
   .bodyOpening > div > section > div:first-child,
-  .bodyOpening > div > section { border-radius: 12px !important; }
+  .bodyOpening > div > section { border-radius: 6px !important; }
 }

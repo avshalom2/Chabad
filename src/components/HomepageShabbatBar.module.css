@@ -19,7 +19,7 @@
   .candles { display: none; }
 }
 @media (prefers-color-scheme: dark) {
-  .bar { background: linear-gradient(135deg, #0e4244, #052d30); color: #fbf6ec; border-color: #3f9a97; border-radius: 12px !important; }
+  .bar { background: linear-gradient(135deg, #0e4244, #052d30); color: #fbf6ec; border-color: #3f9a97; border-radius: 6px !important; }
   .eyebrow, .eyebrow a, .candles { color: #f5cd79; }
   .identity p { color: #d4e4de; }
   .identity, .time, .candles { border-color: #568785; }

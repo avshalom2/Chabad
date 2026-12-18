@@ -195,3 +195,56 @@
   .classic .more, .classic:is(.compact, .joined) .more { grid-column: 1 / -1; grid-row: 3; align-self: end; justify-self: start; margin-top: 0; padding-top: 8px; }
   .classic .number { display: none; }
 }
+
+@media (prefers-color-scheme: dark) {
+  :global([data-homepage-design="body-refresh"]) .classic .grid,
+  :global([data-homepage-design="classic"]) .classic .grid {
+    gap: 6px !important;
+    border: 0;
+  }
+
+  :global([data-homepage-design="body-refresh"]) .classic .card,
+  :global([data-homepage-design="classic"]) .classic .card,
+  :global([data-homepage-design="body-refresh"]) .classic.joined .card:nth-child(2n),
+  :global([data-homepage-design="classic"]) .classic.joined .card:nth-child(2n) {
+    --bg: #462334;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--bg) 94%, white), var(--bg) 42%, color-mix(in srgb, var(--bg) 78%, black));
+    border: 1px solid #765c78;
+    border-radius: 14px !important;
+    box-shadow: none;
+    color: #fbf6ec;
+  }
+
+  :global([data-homepage-design="body-refresh"]) .classic .card:hover,
+  :global([data-homepage-design="classic"]) .classic .card:hover {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--bg) 85%, white), var(--bg) 42%, color-mix(in srgb, var(--bg) 78%, black));
+    border-color: #c8a75d;
+    box-shadow: none;
+  }
+
+  :global([data-homepage-design="body-refresh"]) .classic .media,
+  :global([data-homepage-design="classic"]) .classic .media {
+    background: transparent;
+    color: #eac577;
+    box-shadow: none;
+  }
+
+  :global([data-homepage-design="body-refresh"]) .classic .card h3,
+  :global([data-homepage-design="classic"]) .classic .card h3 { color: #fbf6ec; }
+  :global([data-homepage-design="body-refresh"]) .classic .card p,
+  :global([data-homepage-design="classic"]) .classic .card p { color: #d5e0e7; }
+  :global([data-homepage-design="body-refresh"]) .classic .more,
+  :global([data-homepage-design="classic"]) .classic .more,
+  :global([data-homepage-design="body-refresh"]) .classic.joined .card:hover .more,
+  :global([data-homepage-design="classic"]) .classic.joined .card:hover .more { color: #eac577; border-color: #66808d; }
+  :global([data-homepage-design="body-refresh"]) .classic .number,
+  :global([data-homepage-design="classic"]) .classic .number { color: #b5cad4; }
+}
+
+@media (prefers-color-scheme: dark) and (max-width: 560px) {
+  :global([data-homepage-design="body-refresh"]) .classic .grid,
+  :global([data-homepage-design="classic"]) .classic .grid {
+    box-sizing: border-box;
+    padding-inline: 2px;
+  }
+}
