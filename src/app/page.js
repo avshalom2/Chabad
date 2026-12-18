@@ -10,6 +10,7 @@ import { getSettings } from '@/lib/settings';
 import { getActiveTemplateForDisplay } from '@/lib/hp-templates';
 
 export const dynamic = 'force-dynamic';
+export const viewport = { colorScheme: 'light dark' };
 
 export default async function MainPage() {
   let homepageContent = '';
