@@ -344,5 +344,11 @@
 .editorialCard h3 { font-size: 30px; line-height: 1.25; margin: 0 0 14px; }
 .editorialCard p { color: #817a73; font-size: 18px; line-height: 1.8; margin: 0 0 24px; }
 .editorialLink { margin-top: auto; padding-top: 25px; padding-bottom: 8px; align-self: flex-start; display: flex; gap: 25px; border-bottom: 1px solid #bcaaa0; color: #713248; font-size: 15px; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .editorialCard, .editorialMeta a { color: #f4e9dc; }
+  .editorialCard p, .editorialCard small { color: #cfc0b3; }
+  .editorialMeta, .editorialLink { color: #d7b778; }
+  .editorialImage { background: #403430; }
+}
 @container (max-width: 1000px) { .editorialCards { grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; } }
 @container (max-width: 560px) { .editorialCards { grid-auto-columns: 88%; gap: 20px; } .editorialCard h3 { font-size: 27px; } }

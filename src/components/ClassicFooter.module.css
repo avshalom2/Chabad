@@ -31,6 +31,11 @@
 .brand small { display: block; font-size: 10px; color: #7c706b; margin-top: 3px; }
 .motto, .copyright { font-size: 13px; line-height: 1.8; color: #7c706b; margin: 0; }
 .copyright { text-align: left; }
+@media (prefers-color-scheme: dark) {
+  .bottom { background: #211d1c; color: #f4e9dc; }
+  .brand { color: #f4e9dc; }
+  .brand small, .motto, .copyright { color: #cfc0b3; }
+}
 @media (max-width: 900px) {
   .contactInner { gap: 48px; }
   .motto { display: none; }

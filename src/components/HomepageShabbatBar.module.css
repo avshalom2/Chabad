@@ -9,6 +9,12 @@
 .time span { display: block; font-size: 18px; font-weight: 600; }
 .time strong { display: block; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.3; font-weight: 700; }
 .candles { width: 100%; max-width: 180px; height: 112px; justify-self: center; color: #b79762; border-inline-start: 1px solid #cdb797; padding-inline-start: 18px; box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+  .bar { background: #403430; color: #f4e9dc; border-color: #a88c61; }
+  .eyebrow, .eyebrow a, .candles { color: #e1bd7e; }
+  .identity p { color: #d7bdb2; }
+  .time, .candles { border-color: #806b58; }
+}
 @media (max-width: 760px) {
   .bar { grid-template-columns: 1fr 1fr; padding: 20px 16px; gap: 16px 0; }
   .identity { grid-column: 1 / -1; padding: 0 0 16px; border-bottom: 1px solid #ddcbb1; }

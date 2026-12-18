@@ -15,6 +15,21 @@
 .classic .share { color: #591b2c; background: #f6f1eb; border: 1px solid #e8e0d8; border-radius: 0; font-size: 11px; }
 .classic .sunsetRow { background: #f8f5ef; border-radius: 0; color: #591b2c; }
 .classic .updated { color: #847b72; font-size: 11px; }
+@media (prefers-color-scheme: dark) {
+  :global([data-homepage-design="body-refresh"]) .card { background: #211d1c; color: #f4e9dc; border-color: #55433d; }
+  :global([data-homepage-design="body-refresh"]) .prayers { background: #211d1c; border-color: #55433d; }
+  :global([data-homepage-design="body-refresh"]) .timeItem strong { color: #f4e9dc; }
+  :global([data-homepage-design="body-refresh"]) .footer { background: #292321; border-color: #55433d; }
+  :global([data-homepage-design="body-refresh"]) .sunsetRow { background: #403430; }
+  .classic .card { background: #211d1c; color: #f4e9dc; border-color: #55433d; }
+  .classic .header, .classic .header h2, .classic .timeItem strong { color: #f4e9dc; }
+  .classic .prayers { background: #211d1c; border-color: #55433d; }
+  .classic .prayerColumn { border-color: #55433d; }
+  .classic .prayerColumn h3 { color: #ecd4b0; border-color: #b89a67; }
+  .classic .dateLine, .classic .groupLabel, .classic .updated { color: #c4b6aa; }
+  .classic .badge, .classic .sunsetRow, .classic .share { background: #403430; color: #f3ddb7; border-color: #665147; }
+  .classic .footer { border-color: #55433d; }
+}
 @media (max-width: 600px) { .classic .card { padding: 20px 15px; } .classic .prayerColumn { padding-inline: 10px; } }
 
 .section {
