@@ -3,7 +3,7 @@
 .classic .header h2 { color: #38262b; font-size: 31px; }
 .classic .dateLine { color: #827b72; font-size: 12px; margin-top: 9px; }
 .classic .badge { color: #82683e; background: #f8f5ef; border: 0; border-radius: 0; padding: 7px 10px; }
-.classic .star, .classic .prayerIcon { display: none; }
+.classic .star { display: none; }
 .classic .prayers { padding: 20px 0; flex: 1; }
 .classic .prayerColumn { padding: 0 14px; }
 .classic .prayerColumn:first-child { padding-right: 0; }
@@ -12,9 +12,8 @@
 .classic .timeItem strong { color: #38262b; font-size: 19px; }
 .classic .groupLabel { color: #867d73; font-size: 12px; }
 .classic .footer { background: transparent; border-top: 1px solid #e8e0d8; padding: 14px 0 0; gap: 10px; flex-wrap: wrap; }
-.classic .share { color: #591b2c; background: #f6f1eb; border: 1px solid #e8e0d8; border-radius: 0; font-size: 11px; }
+.classic .share { color: #591b2c; background: transparent; border: 0; border-radius: 0; font-size: 11px; }
 .classic .sunsetRow { background: #f8f5ef; border-radius: 0; color: #591b2c; }
-.classic .updated { color: #847b72; font-size: 11px; }
 @media (max-width: 600px) { .classic .card { padding: 20px 15px; } .classic .prayerColumn { padding-inline: 10px; } }
 
 .section {
@@ -144,10 +143,6 @@
   border-color: #b090e8;
 }
 
-.prayerIcon {
-  font-size: 14px;
-}
-
 .timeGroup {
   margin-bottom: 7px;
 }
@@ -243,33 +238,6 @@
   text-decoration: underline;
 }
 
-.updated {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #2ecc71;
-  flex: 0 0 auto;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.4;
-  }
-}
-
 @media (max-width: 390px) {
   .header {
     padding: 16px 18px 14px;
@@ -284,4 +252,34 @@
     width: 100%;
     justify-content: space-between;
   }
+}
+@media (prefers-color-scheme: dark) {
+  :global([data-homepage-design="body-refresh"]) .card,
+  :global([data-homepage-design="classic"]) .card {
+    background: linear-gradient(135deg, #1b3459, #08182d 82%); color: #fbf6ec; border: 1px solid #6489c2; box-shadow: none; border-radius: 12px !important;
+  }
+  :global([data-homepage-design="body-refresh"]) .header,
+  :global([data-homepage-design="classic"]) .header { background: transparent; color: #fbf6ec; }
+  :global([data-homepage-design="body-refresh"]) .header h2,
+  :global([data-homepage-design="classic"]) .header h2 { color: #fbf6ec; }
+  :global([data-homepage-design="body-refresh"]) .dateLine,
+  :global([data-homepage-design="classic"]) .dateLine { color: #c7d2e5; }
+  :global([data-homepage-design="body-refresh"]) .badge,
+  :global([data-homepage-design="classic"]) .badge { color: #f5cd79; background: #141820; border: 0; }
+  :global([data-homepage-design="body-refresh"]) .prayers,
+  :global([data-homepage-design="classic"]) .prayers { background: transparent url('/icons/prayer-skyline.svg') center bottom / 100% auto no-repeat; border-color: #778baa; padding-bottom: 45px; }
+  :global([data-homepage-design="body-refresh"]) .prayerColumn,
+  :global([data-homepage-design="classic"]) .prayerColumn { text-align: center; border-color: #7284a2; }
+  :global([data-homepage-design="body-refresh"]) .prayerColumn h3,
+  :global([data-homepage-design="classic"]) .prayerColumn h3 { color: #f5cd79; border-color: #eac577; justify-content: center; flex-direction: column-reverse; }
+  :global([data-homepage-design="body-refresh"]) .timeItem strong,
+  :global([data-homepage-design="classic"]) .timeItem strong { color: #fbf6ec; }
+  :global([data-homepage-design="body-refresh"]) .groupLabel,
+  :global([data-homepage-design="body-refresh"]) .timeItem span,
+  :global([data-homepage-design="classic"]) .groupLabel,
+  :global([data-homepage-design="classic"]) .timeItem span { color: #d8dfeb; }
+  :global([data-homepage-design="body-refresh"]) .footer,
+  :global([data-homepage-design="classic"]) .footer { background: transparent; border-color: #7284a2; }
+  :global([data-homepage-design="body-refresh"]) .share,
+  :global([data-homepage-design="classic"]) .share { color: #f5cd79; background: transparent; border-color: #7284a2; }
 }

@@ -86,3 +86,19 @@
   .bar.classic .inquiry { color: #641e32; border-color: #b69a60; }
   .classic .clockBox { color: #a58a50; }
 }
+@media (prefers-color-scheme: dark) {
+  :global([data-homepage-design="body-refresh"]) .bar.classic,
+  :global([data-homepage-design="classic"]) .bar.classic { background: linear-gradient(135deg, #651c37, #3d1024); color: #fff5eb; border: 1px solid #b74a70; border-radius: 12px !important; box-shadow: none; }
+  :global([data-homepage-design="body-refresh"]) .bar.classic .copy h2,
+  :global([data-homepage-design="body-refresh"]) .bar.classic .hours,
+  :global([data-homepage-design="classic"]) .bar.classic .copy h2,
+  :global([data-homepage-design="classic"]) .bar.classic .hours { color: #fff5eb; }
+  :global([data-homepage-design="body-refresh"]) .bar.classic .copy p,
+  :global([data-homepage-design="classic"]) .bar.classic .copy p { color: #f4e6dc; border-color: #ad7183; }
+  :global([data-homepage-design="body-refresh"]) .bar.classic .storeDescription,
+  :global([data-homepage-design="classic"]) .bar.classic .storeDescription { color: #f2dfd7; }
+  :global([data-homepage-design="body-refresh"]) .bar.classic .inquiry,
+  :global([data-homepage-design="classic"]) .bar.classic .inquiry,
+  :global([data-homepage-design="body-refresh"]) .classic .clockBox,
+  :global([data-homepage-design="classic"]) .classic .clockBox { color: #f5cd79; border-color: #d4af68; }
+}

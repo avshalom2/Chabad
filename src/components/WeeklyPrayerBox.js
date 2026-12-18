@@ -5,9 +5,9 @@ import styles from './WeeklyPrayerBox.module.css';
 import { WeeklyPrayerScheduleContext } from './WeeklyPrayerScheduleProvider';
 
 const prayerLabels = {
-  shacharit: { title: 'שחרית', icon: '🌅', tone: 'shacharit' },
-  mincha: { title: 'מנחה', icon: '☀️', tone: 'mincha' },
-  maariv: { title: 'ערבית', icon: '🌙', tone: 'maariv' },
+  shacharit: { title: 'שחרית', tone: 'shacharit' },
+  mincha: { title: 'מנחה', tone: 'mincha' },
+  maariv: { title: 'ערבית', tone: 'maariv' },
 };
 
 const groupLabels = {
@@ -79,18 +79,6 @@ function formatGregorianRange(schedule) {
 
 function sortPrayerTimes(times) {
   return [...(times || [])].sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-}
-
-function formatUpdatedAt(value) {
-  if (!value) return '';
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-
-  return new Intl.DateTimeFormat('he-IL', {
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(date);
 }
 
 function buildShareText(schedule, grouped) {
@@ -191,7 +179,6 @@ export default function WeeklyPrayerBox({ variant } = {}) {
   if (!schedule) return null;
 
   const grouped = groupTimes(schedule.times);
-  const updatedTime = formatUpdatedAt(schedule.updated_at);
   const hasTimes = (schedule.times || []).length > 0;
   if (!hasTimes && !schedule.parasha_name) return null;
 
@@ -285,7 +272,6 @@ export default function WeeklyPrayerBox({ variant } = {}) {
               <div className={styles.prayerColumn} key={prayerKey}>
                 <h3 className={styles[prayer.tone]}>
                   <span>{prayer.title}</span>
-                  <span className={styles.prayerIcon} aria-hidden="true">{prayer.icon}</span>
                 </h3>
                 {orderedGroups.map((groupKey) => {
                   const times = sortPrayerTimes(groups[groupKey]);
@@ -316,10 +302,6 @@ export default function WeeklyPrayerBox({ variant } = {}) {
               שתף וואטסאפ ←
             </button>
           </div>
-          <span className={styles.updated}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            {updatedTime ? `עודכן היום, ${updatedTime}` : 'מעודכן לשבוע הנוכחי'}
-          </span>
         </footer>
       </div>
     </section>
