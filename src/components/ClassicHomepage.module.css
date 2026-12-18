@@ -104,13 +104,14 @@
   .servicesIntroHeading { padding: 34px 5% 28px; }
   .announcement { font-size: 10px; letter-spacing: 0; }
   .announcement time { display: none; }
-  .navigation { min-height: 86px; padding: 17px 5%; gap: 8px; flex-wrap: wrap; }
-  .brand { gap: 8px; margin-inline-end: auto; }
+  .navigation { min-height: 86px; padding: 17px 5%; gap: 8px; flex-wrap: nowrap; }
+  .brand { gap: 8px; margin-inline-end: auto; flex: 1 1 auto; min-width: 0; }
+  .brand > span { min-width: 0; }
   .brand strong { font-size: 28px; }
   .brand small { font-size: 11px; }
   .brandMark { width: 36px; height: 50px; }
   .desktopNav, .visit { display: none; }
-  .visit.donateButton { display: inline-flex; justify-content: center; flex-shrink: 0; margin-inline-end: 10px; min-height: 40px; padding: 8px 10px; border: 1px solid #591b2c33; border-radius: 5px; background: transparent; color: var(--wine); font-size: 13px; font-weight: 600; line-height: 1; }
+  .visit.donateButton { display: inline-flex; justify-content: center; flex-shrink: 0; margin-inline-end: 0; min-height: 40px; padding: 8px 10px; border: 1px solid #591b2c33; border-radius: 5px; background: transparent; color: var(--wine); font-size: 13px; font-weight: 600; line-height: 1; }
   .visit.donateButton:hover { background: #591b2c0a; border-color: var(--wine); }
   .menuButton { display: block; flex-shrink: 0; min-height: 40px; border: 1px solid var(--line); background: transparent; color: var(--wine); font-size: 25px; padding: 3px 8px; }
   .mobileNav { position: absolute; top: 100%; inset-inline: 0; z-index: 100; display: flex; flex-direction: column; gap: 0; width: 100%; max-height: 70vh; max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain; padding: 8px 5% 0; background: var(--paper); direction: rtl; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px #38262b1a; }
