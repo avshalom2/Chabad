@@ -98,6 +98,8 @@
   border-radius: 0 0 6px 6px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
   min-width: 200px;
+  width: max-content;
+  max-width: 90vw;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -127,6 +129,7 @@
   background: #fdf0f2;
   color: #6b1020;
   padding-right: 1.4rem;
+  padding-left: 0.8rem;
 }
 
 .subLink:last-child {
