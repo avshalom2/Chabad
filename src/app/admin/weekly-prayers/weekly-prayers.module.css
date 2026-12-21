@@ -285,3 +285,29 @@
     padding: 0.55rem 0.75rem;
   }
 }
+
+.storeHeading, .storeStatus {
+  grid-column: 1 / -1;
+}
+
+.storeHeading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.storeHeading p {
+  margin: 0.4rem 0 0;
+  color: #475467;
+}
+
+.storeStatus:empty {
+  display: none;
+}
+
+@media (min-width: 1201px) {
+  .storeHeading ~ .fieldGroup,
+  .storeHeading ~ button {
+    grid-column: span 2;
+    align-self: end;
+  }
+}

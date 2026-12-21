@@ -1,10 +1,10 @@
 'use client';
 
+import { defaultStoreHours as defaults } from '@/lib/store-hours-defaults.js';
 import { useContext, useEffect, useState } from 'react';
 import styles from './StoreHoursBar.module.css';
 import { StoreHoursContext } from './StoreHoursProvider';
 
-const defaults = { title: 'שעות פתיחת החנות', days: "ימים א׳-ה׳", hours: '10:00–19:00', badge: '' };
 
 export default function StoreHoursBar({ variant, compact = false, mobileCompact = false } = {}) {
   const initialDetails = useContext(StoreHoursContext);

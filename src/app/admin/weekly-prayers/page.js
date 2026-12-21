@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import StoreHoursPanel from './StoreHoursPanel';
 import styles from './weekly-prayers.module.css';
 
 const emptySchedule = {
@@ -192,10 +193,10 @@ export default function WeeklyPrayersAdminPage() {
         </div>
         <div className={styles.actions}>
           <button type="button" className={styles.secondaryBtn} onClick={clearSchedule} disabled={saving}>
-            מחק נתונים
+            מחק נתוני תפילה
           </button>
           <button type="button" className={styles.primaryBtn} onClick={saveSchedule} disabled={saving}>
-            {saving ? 'שומר...' : 'שמור עדכון'}
+            {saving ? 'שומר...' : 'שמור זמני תפילה'}
           </button>
         </div>
       </div>
@@ -275,6 +276,8 @@ export default function WeeklyPrayersAdminPage() {
           />
         </div>
       </section>
+
+      <StoreHoursPanel />
 
       <section className={styles.prayerGrid}>
         {prayers.map((prayer) => (

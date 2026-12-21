@@ -1,3 +1,4 @@
+import { defaultStoreHours as defaults } from '@/lib/store-hours-defaults.js';
 import { readFile } from 'fs/promises';
 import path from 'path';
 
@@ -100,8 +101,8 @@ export async function GET() {
     const lines = section.lines.map((line) => { const result = textLine(line, 432, cursor, fontSize, 600); cursor += rowHeight; return result; });
     return bar + lines.join('');
   }).join('');
-  const storeDays = storeHours?.days || 'ימים א׳–ה׳';
-  const storeTime = storeHours?.hours || '10:00–19:00';
+  const storeDays = storeHours?.days || defaults.days;
+  const storeTime = storeHours?.hours || defaults.hours;
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${IMAGE_WIDTH}" height="${IMAGE_HEIGHT}" viewBox="0 0 ${IMAGE_WIDTH} ${IMAGE_HEIGHT}" direction="rtl" color-scheme="only light" style="color-scheme: only light; background: #ffffff;">

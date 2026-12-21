@@ -1,5 +1,6 @@
 'use client';
 
+import { defaultStoreHours as defaults } from '@/lib/store-hours-defaults.js';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import styles from './TemplateEditor.module.css';
@@ -246,7 +247,7 @@ export default function TemplateEditor({ templateId, initialHtml }) {
         <div style="width: 34px; height: 34px; flex: 0 0 34px; border: 3px solid #fff; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 20px;">◷</div>
         <div style="min-width: 0; text-align: right;">
           <div style="color: #fff; font-size: 19px; line-height: 1.15; font-weight: 700;">שעות פתיחת החנות</div>
-          <div style="margin-top: 3px; color: rgba(255,255,255,.68); font-size: 12px; font-weight: 400;">ימים א׳-ה׳ · <bdi style="direction: ltr; unicode-bidi: isolate;">10:00–19:00</bdi></div>
+          <div style="margin-top: 3px; color: rgba(255,255,255,.68); font-size: 12px; font-weight: 400;">${defaults.days} · <bdi style="direction: ltr; unicode-bidi: isolate;">${defaults.hours}</bdi></div>
         </div>
       </div>`
     );

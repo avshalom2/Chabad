@@ -1,9 +1,9 @@
 'use client';
 
+import { defaultStoreHours as defaults } from '@/lib/store-hours-defaults.js';
 import { useEffect, useState } from 'react';
 import styles from './editors.module.css';
 
-const defaults = { title: 'שעות פתיחת החנות', days: "ימים א׳-ה׳", hours: '10:00–19:00', badge: '' };
 
 export default function StoreHoursEditor({ onSave, onClose }) {
   const [values, setValues] = useState(defaults);
@@ -33,7 +33,7 @@ export default function StoreHoursEditor({ onSave, onClose }) {
   return <div className={styles.editor}>
     <div className={styles.formGroup}><label htmlFor="store-hours-title">כותרת</label><input id="store-hours-title" className={styles.input} value={values.title} onChange={update('title')} /></div>
     <div className={styles.formGroup}><label htmlFor="store-hours-days">ימי פעילות</label><input id="store-hours-days" className={styles.input} value={values.days} onChange={update('days')} placeholder="לדוגמה: ימים א׳-ה׳" /></div>
-    <div className={styles.formGroup}><label htmlFor="store-hours-time">שעות</label><input id="store-hours-time" className={styles.input} value={values.hours} onChange={update('hours')} placeholder="לדוגמה: 10:00–19:00" /></div>
+    <div className={styles.formGroup}><label htmlFor="store-hours-time">שעות</label><input id="store-hours-time" className={styles.input} value={values.hours} onChange={update('hours')} placeholder={defaults.hours} /></div>
     <div className={styles.formGroup}><label htmlFor="store-hours-badge">טקסט בתגית (אפשר להשאיר ריק)</label><input id="store-hours-badge" className={styles.input} value={values.badge} onChange={update('badge')} /></div>
     <div className={styles.actions}><button type="button" className={styles.cancelBtn} onClick={onClose}>ביטול</button><button type="button" className={styles.saveBtn} onClick={handleSave} disabled={saving}>{saving ? 'שומר...' : 'שמירת שעות והוספת הרכיב'}</button></div>
   </div>;
