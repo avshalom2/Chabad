@@ -1,0 +1,35 @@
+.settings {
+  align-self: center;
+  padding: 10px;
+  background: white;
+  color: #591329;
+  text-decoration: underline;
+  cursor: pointer;
+  border: none;
+}
+.notice {
+  position: fixed;
+  z-index: 10000;
+  inset: auto 12px max(14px, env(safe-area-inset-bottom));
+  margin: auto;
+  max-width: 540px;
+  padding: 16px;
+  border: 1px solid #e2d5ce;
+  background: white;
+  color: #351720;
+  box-shadow: 0 4px 28px #28041026;
+  border-radius: 12px;
+  font: 16px/1.45 Arial, sans-serif;
+}
+.notice p { margin: 0 0 12px; }
+.notice div { display: flex; flex-wrap: wrap; gap: 8px; }
+.notice button {
+  flex: 1 0 auto;
+  cursor: pointer;
+  border-radius: 6px;
+  background: #66182e;
+  color: white;
+  border: none;
+  padding: 10px;
+  font: inherit;
+}

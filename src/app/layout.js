@@ -1,6 +1,7 @@
 import { Assistant, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LayoutWrapper from "./LayoutWrapper";
+import VisitorAnalytics from "./VisitorAnalytics";
 import { siteConfig } from '@/lib/site-config';
 
 const assistant = Assistant({ subsets: ['hebrew'], display: 'swap', variable: '--font-assistant' });
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
         style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}
       >
         <LayoutWrapper contactEmail={siteConfig.contact.email}>{children}</LayoutWrapper>
+        <VisitorAnalytics />
       </body>
     </html>
   );

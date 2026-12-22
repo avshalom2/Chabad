@@ -295,10 +295,10 @@ export default function WeeklyPrayerBox({ variant } = {}) {
 
         <footer className={styles.footer}>
           <div className={styles.shareActions}>
-            <button type="button" className={styles.share} onClick={handleShare}>
+            <button type="button" data-prayer-action={isMobileDevice ? 'prayer_download_click' : 'prayer_copy_click'} className={styles.share} onClick={handleShare}>
               {shareStatus || (isMobileDevice ? '\u05d4\u05d5\u05e8\u05d3 \u05ea\u05de\u05d5\u05e0\u05d4 \u2190' : '\u05d4\u05e2\u05ea\u05e7 \u05ea\u05de\u05d5\u05e0\u05d4 \u2190')}
             </button>
-            <button type="button" className={styles.share} onClick={handleWhatsAppShare}>
+            <button type="button" data-prayer-action="prayer_whatsapp_click" className={styles.share} onClick={handleWhatsAppShare}>
               שתף וואטסאפ ←
             </button>
           </div>
