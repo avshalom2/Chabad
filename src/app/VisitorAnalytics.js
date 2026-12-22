@@ -85,10 +85,10 @@ export default function VisitorAnalytics() {
     <button className={styles.settings} onClick={() => setEditing(true)}>הגדרות פרטיות</button>
     {(choice === 'ask' || editing) && (
       <aside className={styles.notice} dir="rtl" aria-label="הגדרות פרטיות">
-        <p>באישורכם נשתמש בעוגיות של Google Analytics כדי למדוד ביקורים ולחיצות באתר. אפשר לשנות את הבחירה בתחתית העמוד.</p>
+        <p>אפשר להשתמש בעוגיות (Cookies) כדי להבין איך משתמשים באתר ולשפר את חוויית הגלישה?</p>
         <div>
-          <button onClick={() => choose('yes')}>אישור מדידה</button>
-          <button onClick={() => choose('no')}>המשך ללא מדידה</button>
+          <button onClick={() => choose('yes')}>כן, אפשר</button>
+          <button onClick={() => choose('no')}>לא, תודה</button>
         </div>
       </aside>
     )}
