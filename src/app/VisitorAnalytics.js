@@ -87,8 +87,8 @@ export default function VisitorAnalytics() {
       <aside className={styles.notice} dir="rtl" aria-label="הגדרות פרטיות">
         <p>אפשר להשתמש בעוגיות (Cookies) כדי להבין איך משתמשים באתר ולשפר את חוויית הגלישה?</p>
         <div>
-          <button onClick={() => choose('yes')}>כן, אפשר</button>
-          <button onClick={() => choose('no')}>לא, תודה</button>
+          <button onClick={() => choose('yes')}>קבל</button>
+          <button onClick={() => choose('no')}>דחה</button>
         </div>
       </aside>
     )}
