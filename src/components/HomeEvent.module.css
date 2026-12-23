@@ -48,7 +48,7 @@
   .inside { width: 92%; padding: 15px 0; gap: 10px 13px; }
   .inside .portrait { width: clamp(54px, 16cqw, 70px); height: auto; aspect-ratio: 1; }
   .copy h2 { margin: 3px 0; font-size: clamp(20px, 6cqw, 26px); }
-  .copy p { font-size: 14px; line-height: 1.35; text-wrap: balance; }
+  .copy p { font-size: clamp(13px, 4cqw, 14px); line-height: 1.35; white-space: normal; text-wrap: balance; }
   .gold { font-size: 13px; gap: 7px; }
   .gold::before { width: 20px; }
   .where {
