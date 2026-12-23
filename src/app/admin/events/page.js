@@ -359,7 +359,7 @@ export default function AdminEventsPage() {
               <tbody>
                 {events.map(event => (
                   <tr key={event.id} className={editingId === event.id ? styles.editingRow : ''}>
-                    <td>{event.title}</td>
+                    <td>{event.title}{Boolean(event.show_home) && <small> · מסומן לדף הבית</small>}</td>
                     <td>{event.event_date ? new Date(event.event_date).toLocaleDateString('he-IL') : ''}</td>
                     <td>{event.event_time}</td>
                     <td>{event.event_type}</td>

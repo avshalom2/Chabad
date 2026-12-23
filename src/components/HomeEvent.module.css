@@ -18,7 +18,7 @@
   height: 148px;
   object-fit: cover;
   object-position: 50% 20%;
-  border-radius: 50%;
+  border-radius: 50% !important;
   padding: 5px;
   border: 1px solid #dfb975;
   outline: 1px solid #b9905859;
