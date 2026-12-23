@@ -7,9 +7,15 @@ function stamp(seconds) {
   return new Date(seconds * 1000).toISOString().slice(14, 19);
 }
 
+const host = 'https://www.youtube-nocookie.com';
+
+function send(frame, command) {
+  frame.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...command }), host);
+}
+
 export default function SyncedLesson({ videoId, title, cues, sources }) {
   const frame = useRef(null);
-  const player = useRef(null);
+
   const list = useRef(null);
   const panel = useRef(null);
   const [current, setCurrent] = useState(-1);
@@ -19,57 +25,47 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
   const source = sources.findLast(part => part.from <= current) || sources[0];
 
   useEffect(() => {
-    let disposed = false;
-    let timer;
-    let api;
-    const timeout = setTimeout(() => setFailed(true), 15000);
     const iframe = frame.current;
-    const url = new URL(iframe.src);
-    url.searchParams.set('origin', window.location.origin);
-    iframe.src = url.href;
+    const panelElement = panel.current;
+    let playing = false;
+    // Listen to the embedded player's clock, including seeks and changes in playback speed.
+    const listen = () => send(iframe, { event: 'listening' });
+    const retry = setInterval(listen, 400);
+    const timeout = setTimeout(() => {
+      clearInterval(retry);
+      setFailed(true);
+    }, 15000);
 
-    if (!window.YT?.Player && !document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(script);
+    function receive(event) {
+      if (event.origin !== host || event.source !== iframe.contentWindow) return;
+      let message;
+      try { message = JSON.parse(event.data); } catch { return; }
+      if (!message) return;
+      if (['onReady', 'initialDelivery', 'alreadyInitialized'].includes(message.event)) {
+        clearInterval(retry);
+        clearTimeout(timeout);
+        setReady(true);
+        setFailed(false);
+      }
+      if (message.event !== 'infoDelivery' && message.event !== 'initialDelivery') return;
+      const { currentTime, playerState } = message.info || {};
+      if (Number.isFinite(currentTime)) {
+        setCurrent(cues.findIndex(c => currentTime >= c.start && currentTime < c.end));
+      }
+      if (playerState === 1 && !playing) {
+        const box = panelElement.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) panelElement.scrollIntoView({ block: 'start' });
+      }
+      if (playerState !== undefined) playing = playerState === 1;
     }
-
-    function sample() {
-      if (disposed) return;
-      const t = api.getCurrentTime();
-      setCurrent(cues.findIndex(c => t >= c.start && t < c.end));
-    }
-    const waiting = setInterval(() => {
-      if (!window.YT?.Player) return;
-      clearInterval(waiting);
-      api = new window.YT.Player(iframe, {
-        events: {
-          onReady() {
-            if (disposed) return;
-            clearTimeout(timeout);
-            player.current = api;
-            setReady(true);
-            setFailed(false);
-            timer = setInterval(sample, 120);
-          },
-          onStateChange({ data }) {
-            if (disposed) return;
-            if (data === 1) {
-              const box = panel.current.getBoundingClientRect();
-              if (box.top < 0 || box.bottom > window.innerHeight) panel.current.scrollIntoView({ block: 'start' });
-            }
-          },
-          onError() { if (!disposed) setFailed(true); },
-        },
-      });
-    }, 100);
+    window.addEventListener('message', receive);
+    iframe.addEventListener('load', listen);
+    listen();
     return () => {
-      disposed = true;
+      clearInterval(retry);
       clearTimeout(timeout);
-      clearInterval(waiting);
-      clearInterval(timer);
-      player.current = null;
-      api?.destroy();
+      window.removeEventListener('message', receive);
+      iframe.removeEventListener('load', listen);
     };
   }, [cues]);
 
@@ -82,15 +78,17 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
   }, [current, follow]);
 
   function jump(i) {
-    if (!player.current) return;
+    if (!ready) return;
     setFollow(true);
-    player.current.seekTo(cues[i].start, true);
-    player.current.playVideo();
+    setCurrent(i);
+    send(frame.current, { event: 'command', func: 'seekTo', args: [cues[i].start, true] });
+    send(frame.current, { event: 'command', func: 'playVideo', args: [] });
+    panel.current.scrollIntoView({ block: 'start' });
   }
 
   return <section ref={panel} className={styles.panel} aria-label="לימוד התניא עם תמלול מסונכרן">
     <iframe ref={frame} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      allowFullScreen src={`https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&playsinline=1&rel=0`} />
+      allowFullScreen src={`${host}/embed/${videoId}?enablejsapi=1&playsinline=1&rel=0`} />
     <div className={styles.source} key={source.from}>
       <strong>לשון התניא · פרק ט׳</strong>
       <blockquote>{source.text}</blockquote>
