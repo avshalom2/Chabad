@@ -1,3 +1,5 @@
+import { syncedLesson } from '@/lib/tanya-sync';
+import SyncedLesson from './SyncedLesson';
 import LessonBody from './LessonBody';
 import { notFound } from 'next/navigation';
 import { lessonVideoId } from '@/lib/tanya';
@@ -36,6 +38,7 @@ export default async function ArticlePage({ params }) {
   const related = await getRelatedArticles(article.category_id, article.id, 5);
   const isTanya = article.category_slug === 'tanya-yomi';
   const videoId = isTanya && lessonVideoId(article.content);
+  const lesson = syncedLesson(videoId, article.content);
   const isPublicService = Number(article.category_id) === 8;
   const whatsappMessage = encodeURIComponent(`שלום, אשמח לקבל מידע נוסף בנושא: ${article.title}`);
   const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappPhone}?text=${whatsappMessage}`;
@@ -77,7 +80,13 @@ export default async function ArticlePage({ params }) {
 
         </div>
 
-        {videoId ? (
+        {lesson ? (
+          <>
+            <div className={styles.content} dangerouslySetInnerHTML={{ __html: article.content.split('</p>')[0] + '</p>' }} />
+            <SyncedLesson key={videoId} videoId={videoId} title={article.title} {...lesson} />
+            <div className={styles.content} dangerouslySetInnerHTML={{ __html: article.content.match(/<h2>לקחת איתנו[\s\S]*$/)?.[0] || '' }} />
+          </>
+        ) : videoId ? (
           <LessonBody videoId={videoId} title={article.title} html={article.content} />
         ) : article.content && (
           isPublicService ? <div className={styles.content}>
