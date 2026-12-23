@@ -1,3 +1,4 @@
+import LessonBody from './LessonBody';
 import { notFound } from 'next/navigation';
 import { lessonVideoId } from '@/lib/tanya';
 import Link from 'next/link';
@@ -76,14 +77,9 @@ export default async function ArticlePage({ params }) {
 
         </div>
 
-        {videoId && (
-          <iframe className={styles.lessonVideo} title={article.title}
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
-            allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        )}
-
-        {/* Page Content (from PageBuilder) */}
-        {article.content && (
+        {videoId ? (
+          <LessonBody videoId={videoId} title={article.title} html={article.content} />
+        ) : article.content && (
           isPublicService ? <div className={styles.content}>
             <ServiceArticleContent content={article.content} slug={article.slug} />
           </div> : <div

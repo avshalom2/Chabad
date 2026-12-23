@@ -363,3 +363,17 @@
 .lesson blockquote p { margin: 0; }
 .lesson blockquote + p { color: #65182e; font-size: 1rem; margin-bottom: .3rem; }
 .lesson > p:last-child { border-top: 1px solid #eadfd7; padding-top: 1rem; font-size: .95rem; }
+
+.clipButton, .clip button {
+  background: transparent;
+  border: 0;
+  padding: .35rem .2rem;
+  color: #65182e;
+  font: inherit;
+  cursor: pointer;
+}
+.clipButton { text-decoration: underline; text-underline-offset: .2em; }
+.clipButton::before { content: '▶ '; font-size: .8em; }
+.clip { margin: .5rem 0 1rem; scroll-margin: 8rem 0 2rem; }
+.clip button { display: block; margin-inline-start: auto; font-size: 1rem; }
+.clip .lessonVideo { margin: 0; }
