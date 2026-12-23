@@ -418,6 +418,9 @@ export default function EditArticlePage() {
         </div>
 
         <div className={styles.contentSection}>
+          {categories.some(c => String(c.id) === String(form.category_id) && c.slug === 'tanya-yomi') && (
+            <p>הוסיפו קישור לסרטון YouTube בגוף הכתבה. הסרטון הראשון יוצג בראש השיעור. סמנו את לשון התניא כציטוט ואת הביאור כפסקה רגילה.</p>
+          )}
           <ArticleBodyEditor
             ref={articleBodyRef}
             initialHtml={form.content}

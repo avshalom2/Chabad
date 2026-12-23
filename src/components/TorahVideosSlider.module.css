@@ -68,3 +68,4 @@
   .arrow { width: 32px; height: 40px; }
   .videoWrap { height: clamp(190px, 54vw, 240px); }
 }
+.lessonLink { color: #65182e; font-weight: 700; width: fit-content; padding-left: 3.5rem; }

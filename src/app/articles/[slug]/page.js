@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { lessonVideoId } from '@/lib/tanya';
 import Link from 'next/link';
 import { getArticleBySlug, getRelatedArticles } from '@/lib/articles';
 import RelatedArticles from '@/components/RelatedArticles';
@@ -32,6 +33,8 @@ export default async function ArticlePage({ params }) {
   }
 
   const related = await getRelatedArticles(article.category_id, article.id, 5);
+  const isTanya = article.category_slug === 'tanya-yomi';
+  const videoId = isTanya && lessonVideoId(article.content);
   const isPublicService = Number(article.category_id) === 8;
   const whatsappMessage = encodeURIComponent(`שלום, אשמח לקבל מידע נוסף בנושא: ${article.title}`);
   const whatsappHref = `https://wa.me/${siteConfig.contact.whatsappPhone}?text=${whatsappMessage}`;
@@ -60,7 +63,7 @@ export default async function ArticlePage({ params }) {
         <div className={styles.descriptionSection}>
           <div className={styles.descriptionContent}>
             {/* Meta: Date */}
-            {article.published_at && (
+            {!isTanya && article.published_at && (
               <p className={styles.date}>
                 {new Date(article.published_at).toLocaleDateString('he-IL', {
                   year: 'numeric',
@@ -73,12 +76,18 @@ export default async function ArticlePage({ params }) {
 
         </div>
 
+        {videoId && (
+          <iframe className={styles.lessonVideo} title={article.title}
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+            allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        )}
+
         {/* Page Content (from PageBuilder) */}
         {article.content && (
           isPublicService ? <div className={styles.content}>
             <ServiceArticleContent content={article.content} slug={article.slug} />
           </div> : <div
-            className={styles.content}
+            className={isTanya ? `${styles.content} ${styles.lesson}` : styles.content}
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
         )}

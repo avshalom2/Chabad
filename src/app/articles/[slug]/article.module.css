@@ -339,3 +339,27 @@
 .articleWhatsApp a:hover {
   background: #1ebe5d;
 }
+
+.lessonVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+  background: #23171d;
+}
+
+.lesson { font-size: 1.125rem; overflow-wrap: anywhere; }
+.lesson h2 { color: #65182e; margin-top: 2rem; }
+.lesson blockquote {
+  font: 1.3rem/1.8 "David", "Times New Roman", serif;
+  color: #402632;
+  background: #fbf7ee;
+  border-color: #b99150;
+  border-radius: 12px 0 0 12px;
+  padding: 1rem 1.25rem;
+}
+.lesson blockquote p { margin: 0; }
+.lesson blockquote + p { color: #65182e; font-size: 1rem; margin-bottom: .3rem; }
+.lesson > p:last-child { border-top: 1px solid #eadfd7; padding-top: 1rem; font-size: .95rem; }

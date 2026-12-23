@@ -19,9 +19,15 @@ export async function generateMetadata({ params }) {
   return { title: category.name };
 }
 
-export default async function CategoryPage({ params }) {
+export default async function CategoryPage({ params, searchParams }) {
   const { slug } = await params;
-  const { category, mainArticle, articles, total } = await getArticlesByCategorySlug(slug);
+  const page = slug === 'tanya-yomi' ? Number((await searchParams)?.page || 1) : 1;
+  if (!Number.isSafeInteger(page) || page < 1 || page > 100000) notFound();
+  const { category, mainArticle, articles, total } = await getArticlesByCategorySlug(slug, { offset: (page - 1) * 20 });
+  if (page > 1 && !articles.length) notFound();
+  if (slug === 'tanya-yomi') {
+    for (const article of articles) article.short_description_image_url ||= article.featured_image;
+  }
 
   if (!category) notFound();
 
@@ -95,7 +101,13 @@ export default async function CategoryPage({ params }) {
       )}
 
       {/* Content - with column selector for products */}
-      <CategoryContent category={category} mainArticle={mainArticle} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />
+      <CategoryContent category={category} mainArticle={page === 1 ? mainArticle : null} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />
+      {slug === 'tanya-yomi' && total > 20 && (
+        <nav aria-label="עמודי התניא היומי" style={{display:'flex',gap:'2rem',justifyContent:'center'}}>
+          {page > 1 && <Link href={`?page=${page - 1}`}>שיעורים חדשים יותר</Link>}
+          {page * 20 < total && <Link href={`?page=${page + 1}`}>שיעורים קודמים</Link>}
+        </nav>
+      )}
     </div>
   );
 }

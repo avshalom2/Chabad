@@ -389,7 +389,7 @@ export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 }
      JOIN categories c ON c.id = a.category_id
      ${shortDescriptionImageJoin('a')}
      WHERE a.status = 'published' AND a.is_main_article = ? AND a.category_id IN (${inPlaceholders})
-     ORDER BY a.sort_order IS NULL ASC, a.sort_order ASC, a.title ASC
+     ORDER BY ${slug === 'tanya-yomi' ? 'a.published_at DESC, a.id DESC' : 'a.sort_order IS NULL ASC, a.sort_order ASC, a.title ASC'}
      LIMIT ? OFFSET ?`,
     [mainArticleFlag(false), ...categoryIds, limit, offset]
   );
@@ -611,4 +611,13 @@ export async function getGalleryBySlug(slug) {
 
 export async function getRecentGalleries(limit = 6) {
   return getGalleries({ status: 'published', limit });
+}
+
+export async function recentTanyaLessons() {
+  return queryRows(await getPool(), `
+    SELECT a.slug, a.content FROM articles a
+    JOIN categories c ON c.id = a.category_id
+    WHERE c.slug = 'tanya-yomi' AND c.is_active = ${isPostgres() ? 'TRUE' : '1'}
+      AND a.status = 'published'
+    ORDER BY a.published_at DESC LIMIT 20`);
 }

@@ -67,6 +67,7 @@ export default function TorahVideosSlider({ onVisibilityChange }) {
       <div className={styles.details}>
         <strong>{video.title}</strong>
         <span>{video.rabbiName}</span>
+        {video.lessonSlug && <Link className={styles.lessonLink} href={`/articles/${video.lessonSlug}`}>ללימוד התניא עם הביאור ←</Link>}
         <span className={styles.counter}>{current + 1} / {videos.length}</span>
       </div>
     </section>
