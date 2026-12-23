@@ -1,3 +1,4 @@
+import { origin } from '@/lib/seo';
 import { Assistant, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LayoutWrapper from "./LayoutWrapper";
@@ -20,7 +21,7 @@ const siteTitle = 'בית חב״ד אזור התעשייה הרצליה פיתו
 const siteDescription = 'בית חב״ד אזור התעשייה הרצליה פיתוח: זמני תפילה, שיעורי תורה, אירועים, שירותי יהדות ופעילות לקהילה.';
 
 export const metadata = {
-  metadataBase: new URL('https://chabadmaskit.org.il'),
+  metadataBase: new URL(origin),
   title: siteTitle,
   description: siteDescription,
   openGraph: {

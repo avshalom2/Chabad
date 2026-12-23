@@ -1,3 +1,4 @@
+import { homepageSchema, origin } from '@/lib/seo';
 import { getInitialStoreHours } from '@/lib/store-hours-cache';
 import { getInitialWeeklyPrayerSchedule } from '@/lib/weekly-prayers-cache';
 import styles from './page.module.css';
@@ -9,6 +10,7 @@ import DynamicPageRenderer from '@/components/DynamicPageRenderer';
 import { getSettings } from '@/lib/settings';
 import { getActiveTemplateForDisplay } from '@/lib/hp-templates';
 
+export const metadata = { alternates: { canonical: origin + '/' } };
 export const dynamic = 'force-dynamic';
 export const viewport = { colorScheme: 'light dark' };
 
@@ -62,6 +64,9 @@ export default async function MainPage() {
 
   return (
     <main className={styles.main}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify(homepageSchema(initialStoreHours)).replace(/</g, '\\u003c'),
+      }} />
       {/* ACTIVE TEMPLATE (from hp_templates) */}
       {activeTemplate && activeTemplate.html ? (
         <TemplateRenderer initialPrayerSchedule={initialPrayerSchedule} initialStoreHours={initialStoreHours} html={activeTemplate.html} mobileControlOrder={mobileControlOrder} />
