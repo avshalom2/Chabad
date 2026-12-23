@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './SyncedLesson.module.css';
 
 function stamp(seconds) {
-  return new Date(seconds * 1000).toISOString().slice(14, 19);
+  return new Date(Math.round(seconds) * 1000).toISOString().slice(14, 19);
 }
 
 const host = 'https://www.youtube-nocookie.com';
@@ -50,7 +50,8 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
       if (message.event !== 'infoDelivery' && message.event !== 'initialDelivery') return;
       const { currentTime, playerState } = message.info || {};
       if (Number.isFinite(currentTime)) {
-        setCurrent(cues.findIndex(c => currentTime >= c.start && currentTime < c.end));
+        const index = cues.findIndex(c => currentTime >= c.start && currentTime < c.end);
+        setCurrent(currentTime >= cues.at(-1).end ? cues.length : index);
       }
       if (playerState === 1 && !playing) {
         const box = panelElement.getBoundingClientRect();
@@ -70,12 +71,14 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
   }, [cues]);
 
   useEffect(() => {
-    if (!follow || current < 0) return;
+    if (!follow || current < 0 || current >= cues.length) return;
     const box = list.current;
     const row = box.children[current];
-    box.scrollTo({ top: row.offsetTop - (box.clientHeight - row.offsetHeight) / 2,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }, [current, follow]);
+    const top = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
+    const animate = Math.abs(top - box.scrollTop) < box.clientHeight &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollTo({ top, behavior: animate ? 'smooth' : 'instant' });
+  }, [current, follow, cues.length]);
 
   function jump(i) {
     if (!ready) return;
