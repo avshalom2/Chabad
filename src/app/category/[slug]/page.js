@@ -31,6 +31,7 @@ export default async function CategoryPage({ params, searchParams }) {
 
   if (!category) notFound();
 
+  const count = total + (mainArticle ? 1 : 0);
   const customUrl = typeof category.custom_url === 'string' ? category.custom_url.trim() : '';
   if (customUrl && customUrl !== `/category/${category.slug}`) {
     redirect(categoryHref(category));
@@ -70,16 +71,14 @@ export default async function CategoryPage({ params, searchParams }) {
           <p className={styles.categoryDesc}>{category.description}</p>
         )}
         <span className={styles.articleCount}>
-          {total + (mainArticle ? 1 : 0)} {
-            category.type_slug === 'products' ? 'מוצרים' : 
-            category.type_slug === 'news' ? 'חדשות' : 
-            'כתבות'
-          }
+          {slug === 'tanya-yomi'
+            ? (count === 1 ? 'שיעור אחד' : `${count} שיעורים`)
+            : `${count} ${category.type_slug === 'products' ? 'מוצרים' : category.type_slug === 'news' ? 'חדשות' : 'כתבות'}`}
         </span>
       </div>
 
       {siblingCategories.length > 1 && (
-        <nav className={styles.siblingNav} aria-label="×§×˜×’×•×¨×™×•×ª ×ž×©× ×”">
+        <nav className={styles.siblingNav} aria-label="קטגוריות משנה">
           <div className={styles.siblingScroller}>
             {siblingCategories.map((sibling) => {
               const isActive = sibling.slug === category.slug;
