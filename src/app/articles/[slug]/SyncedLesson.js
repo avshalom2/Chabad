@@ -74,10 +74,26 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
     if (!follow || current < 0 || current >= cues.length) return;
     const box = list.current;
     const row = box.children[current];
-    const top = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
+    const top = row.offsetTop;
     const animate = Math.abs(top - box.scrollTop) < box.clientHeight &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    box.scrollTo({ top, behavior: animate ? 'smooth' : 'instant' });
+    // Reserve just enough space after the final cue to align it at the top too.
+    const last = box.lastElementChild;
+    function align(smooth) {
+      box.style.setProperty('--tail', Math.max(0, box.clientHeight - last.offsetHeight) + 'px');
+      box.scrollTo({ top: row.offsetTop, behavior: smooth ? 'smooth' : 'instant' });
+    }
+    align(animate);
+    let width = box.clientWidth;
+    let height = box.clientHeight;
+    const observer = new ResizeObserver(() => {
+      if (width === box.clientWidth && height === box.clientHeight) return;
+      width = box.clientWidth;
+      height = box.clientHeight;
+      align(false);
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
   }, [current, follow, cues.length]);
 
   function jump(i) {

@@ -65,3 +65,4 @@
 
 /* Give the lesson the full viewport instead of covering the player with the site menu. */
 :global(body):has(.panel) :global([data-site-header]) { position: static; }
+.list::after { content: ""; display: block; height: var(--tail, 0px); }
