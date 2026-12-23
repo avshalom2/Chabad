@@ -14,6 +14,7 @@ function categoryHref(category) {
 }
 
 export default function CategoryContent({ category, mainArticle, articles, total, subcategoryOverview }) {
+  const readMoreLabel = category.slug === 'tanya-yomi' ? 'לשיעור' : 'לכתבה';
   // Use default_columns from category if available, otherwise 3
   const defaultColumns = category.default_columns ? parseInt(category.default_columns) : 3;
   const isAutoFit = defaultColumns === -1;
@@ -128,7 +129,7 @@ export default function CategoryContent({ category, mainArticle, articles, total
                 )}
               </div>
               <div className={styles.articleFooter}>
-                <Link href={`/articles/${mainArticle.slug}`} className={styles.readMore}>לכתבה</Link>
+                <Link href={`/articles/${mainArticle.slug}`} className={styles.readMore}>{readMoreLabel}</Link>
               </div>
             </div>
           )}
@@ -232,7 +233,7 @@ export default function CategoryContent({ category, mainArticle, articles, total
                         <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                       </svg>
                     </button>
-                    <Link href={`/articles/${article.slug}`} className={styles.readMore}>לכתבה</Link>
+                    <Link href={`/articles/${article.slug}`} className={styles.readMore}>{readMoreLabel}</Link>
                   </div>
                 </>
               )}
