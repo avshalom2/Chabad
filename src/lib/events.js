@@ -123,9 +123,9 @@ export async function createEvent(eventData) {
   const { title, description, event_type, event_date, event_time, location, created_by } = eventData;
 
   const result = await queryWrite(
-    `INSERT INTO events (title, description, event_type, event_date, event_time, location, created_by)
-     VALUES (?, ?, ?, ?, ?, ?, ?)${isPostgres() ? ' RETURNING id' : ''}`,
-    [title, description, event_type, event_date, event_time, location, created_by]
+    `INSERT INTO events (title, description, event_type, event_date, event_time, location, created_by, show_home, home_image)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)${isPostgres() ? ' RETURNING id' : ''}`,
+    [title, description, event_type, event_date, event_time, location, created_by, eventData.show_home === true, eventData.home_image || null]
   );
 
   return result.insertId || result.rows?.[0]?.id;
@@ -155,9 +155,9 @@ export async function updateEvent(eventId, eventData) {
   const { title, description, event_type, event_date, event_time, location } = eventData;
 
   const result = await queryWrite(
-    `UPDATE events SET title = ?, description = ?, event_type = ?, event_date = ?, event_time = ?, location = ?, updated_at = NOW()
+    `UPDATE events SET title = ?, description = ?, event_type = ?, event_date = ?, event_time = ?, location = ?, show_home = ?, home_image = ?, updated_at = NOW()
      WHERE id = ?`,
-    [title, description, event_type, event_date, event_time, location, eventId]
+    [title, description, event_type, event_date, event_time, location, eventData.show_home === true, eventData.home_image || null, eventId]
   );
 
   return affectedRows(result) > 0;
@@ -211,7 +211,7 @@ export async function toggleRecurringEventStatus(recurringId) {
  * Get all events (for admin listing)
  */
 export async function getAllEvents() {
-  return queryRows('SELECT * FROM events ORDER BY event_date DESC, event_time DESC');
+  return queryRows(`SELECT *, ${eventDateText()} AS calendar_date FROM events ORDER BY event_date DESC, event_time DESC`);
 }
 
 /**
@@ -232,4 +232,14 @@ export async function getCombinedEventsForMonth(year, month) {
     'SELECT DISTINCT DATE(event_date) as event_date FROM events WHERE event_date BETWEEN ? AND ?',
     [startDate, endDate]
   );
+}
+
+function eventDateText() {
+  return isPostgres() ? "to_char(event_date, 'YYYY-MM-DD')" : "DATE_FORMAT(event_date, '%Y-%m-%d')";
+}
+
+export function homepageEvents() {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  return queryRows(`SELECT id, title, description, location, home_image, event_time, ${eventDateText()} AS day
+    FROM events WHERE show_home = TRUE AND event_date >= ? ORDER BY event_date, event_time, id`, [today]);
 }

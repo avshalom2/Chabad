@@ -1,12 +1,13 @@
+import HomeEvent from './HomeEvent';
 import styles from './ClassicHomepage.module.css';
 
 export default function ClassicServicesIntro() {
   return <div className={`${styles.page} ${styles.servicesIntro}`} data-services-intro>
-    <div className={styles.statement}>
+    <HomeEvent><div className={styles.statement}>
       <span aria-hidden="true">✧</span>
       <p>יותר ממקום. <em>הרגשה של בית.</em></p>
       <small>מסורת חיה · קהילה פתוחה · לב גדול</small>
-    </div>
+    </div></HomeEvent>
     <section className={styles.servicesIntroHeading} aria-labelledby="shell-services-heading">
       <div className={styles.sectionHeading}>
         <div>

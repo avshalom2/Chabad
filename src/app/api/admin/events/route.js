@@ -34,6 +34,8 @@ export async function POST(request) {
         event_date,
         event_time,
         location,
+        show_home: body.show_home,
+        home_image: body.home_image,
         created_by: userId
       });
 

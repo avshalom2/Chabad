@@ -1,5 +1,6 @@
 'use client';
 
+import HomeEvent from './HomeEvent';
 import ClassicHomepageHeader, { classicFontClasses } from './ClassicHomepageHeader';
 import WeeklyPrayerBox from './WeeklyPrayerBox';
 import StoreHoursBar from './StoreHoursBar';
@@ -35,7 +36,7 @@ export default function ClassicHomepage({ config, embedded = false }) {
       <div className={styles.heroCopy}><p className={styles.eyebrow}>כאן תמיד יש מקום בשבילכם</p><h2>מקום להרגיש<br /><em>בבית.</em></h2><p>תפילה, לימוד, חג ורגעים של ביחד. בית חב״ד אזור התעשייה הרצליה פיתוח הוא מקום פתוח ומזמין לכל יהודי ויהודייה, בכל שלב בדרך.</p><div className={styles.heroActions}><a className={styles.button} href="#classic-times">לזמני התפילות <span aria-hidden="true">←</span></a><a className={styles.textLink} href="#classic-services">לגלות את הפעילות <span aria-hidden="true">←</span></a></div><small>✳ &nbsp; חיבור אמיתי מתחיל בדלת פתוחה.</small></div>
       <div className={styles.heroMedia}><img src="/shabbat-times-hero.png" alt="אור נרות שבת" fetchPriority="high" /><div><span>אור קטן. חיבור גדול.</span><i /><span>הרצליה פיתוח</span></div></div>
     </section>
-    <div className={styles.statement}><span aria-hidden="true">✧</span><p>יותר ממקום. <em>הרגשה של בית.</em></p><small>מסורת חיה · קהילה פתוחה · לב גדול</small></div>
+    <HomeEvent><div className={styles.statement}><span aria-hidden="true">✧</span><p>יותר ממקום. <em>הרגשה של בית.</em></p><small>מסורת חיה · קהילה פתוחה · לב גדול</small></div></HomeEvent>
 
     {has('articles-cube') && <section className={styles.section} id="classic-services"><SectionHeading eyebrow="כאן בשבילכם, בכל שלב" description="מעטפת אישית, מקצועית והלכתית למשפחה, לבית ולעסק — עם ליווי חם מהשיחה הראשונה.">שירותי בית חב״ד, <em>בגובה העיניים.</em></SectionHeading>{render('articles-cube', ArticlesCube, { variant: 'classic' })}</section>}
 

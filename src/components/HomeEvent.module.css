@@ -1,0 +1,45 @@
+.band {
+  background: radial-gradient(ellipse at 90% 10%, #812840, transparent 55%), #57162a;
+  color: white;
+  margin-top: 24px;
+  container-type: inline-size;
+}
+.inside {
+  width: 88%;
+  max-width: 1250px;
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin: auto;
+  padding: 32px 0;
+}
+.inside .portrait {
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 50%;
+  padding: 5px;
+  border: 1px solid #dfb975;
+  outline: 1px solid #b9905859;
+  outline-offset: 6px;
+}
+.copy { flex: 1; overflow-wrap: anywhere; }
+.gold { color: #f2d09a; font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 11px; }
+.gold::before { content: ''; height: 1px; width: 34px; background: #dab477; }
+.copy h2 { font-size: clamp(30px,3cqw,48px); margin: 9px 0 6px; letter-spacing: -1px; color: white; font-weight: 600; line-height: 1.15; }
+.copy p { font-size: 18px; line-height: 1.55; margin: 0; color: #f4e5e0; white-space: pre-line; }
+.where { padding: 9px 3cqw 9px 0; border-right: 1px solid #ffffff42; display: grid; gap: 13px; max-width: 35%; }
+.where div { display: flex; align-items: center; gap: 11px; font-size: 19px; overflow-wrap: anywhere; }
+.where svg { width: 22px; flex: none; stroke: #ecc98c; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.where button { border: 1px solid #dfb975; border-radius: 50%; background: transparent; color: white; width: 40px; height: 40px; font-size: 21px; cursor: pointer; }
+@container (max-width: 920px) {
+  .inside { display: grid; grid-template-columns: auto 1fr; gap: 20px 17px; padding: 28px 0; }
+  .inside .portrait { width: 21cqw; height: 21cqw; max-width: 118px; max-height: 118px; padding: 3px; outline-offset: 3px; }
+  .copy:first-child, .where { grid-column: 1/-1; }
+  .copy h2 { font-size: clamp(21px,6.25cqw,32px); margin: 6px 0; }
+  .copy p { font-size: 16px; line-height: 1.4; }
+  .gold { font-size: 14px; }
+  .where { border: 0; border-top: 1px solid #ffffff40; padding: 17px 0 0; gap: 10px; max-width: none; }
+  .where div { font-size: 17px; }
+}

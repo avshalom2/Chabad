@@ -10,6 +10,8 @@ const emptyForm = {
   event_date: '',
   event_time: '',
   location: '',
+  show_home: false,
+  home_image: '',
   days_of_week: [],
   is_active: true,
 };
@@ -76,7 +78,9 @@ export default function AdminEventsPage() {
       title: event.title,
       description: event.description || '',
       event_type: event.event_type,
-      event_date: event.event_date ? event.event_date.toString().slice(0, 10) : '',
+      show_home: Boolean(event.show_home),
+      home_image: event.home_image || '',
+      event_date: event.calendar_date || (event.event_date ? event.event_date.toString().slice(0, 10) : ''),
       event_time: event.event_time,
       location: event.location || '',
       days_of_week: [],
@@ -256,6 +260,14 @@ export default function AdminEventsPage() {
                 <label>מיקום</label>
                 <input type="text" name="location" value={formData.location} onChange={handleInputChange} placeholder="מיקום האירוע" />
               </div>
+              <label>
+                <input type="checkbox" name="show_home" checked={formData.show_home} onChange={handleInputChange} />
+                {' '}הצג בדף הבית עד סוף יום האירוע
+              </label>
+              {formData.show_home && <div className={styles.formGroup}>
+                <label htmlFor="home_image">תמונה עגולה בדף הבית (אופציונלי)</label>
+                <input id="home_image" dir="ltr" type="text" name="home_image" value={formData.home_image || ''} onChange={handleInputChange} placeholder="https://…" />
+              </div>}
               <div className={styles.formActions}>
                 <button type="submit" className={styles.submitBtn}>{editingId ? 'עדכן אירוע' : 'הוסף אירוע'}</button>
                 <button type="button" className={styles.cancelBtn} onClick={handleCancelForm}>בטל</button>
