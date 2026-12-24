@@ -15,7 +15,7 @@ export function homepageSchema(hours) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', name, url: origin + '/', inLanguage: 'he-IL', publisher: { '@id': origin + '/#chabad' } },
+      { '@type': 'WebSite', name, alternateName: 'בית חבד הרצליה פיתוח', url: origin + '/', inLanguage: 'he-IL', publisher: { '@id': origin + '/#chabad' } },
       { '@type': 'Organization', '@id': origin + '/#chabad', name, url: origin + '/',
         logo: origin + '/header-chabad-wordmark.png', address: postal, telephone, email,
         location: { '@type': 'Synagogue', name, address: postal,
