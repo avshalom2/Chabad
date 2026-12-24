@@ -10,11 +10,7 @@ import DynamicPageRenderer from '@/components/DynamicPageRenderer';
 import { getSettings } from '@/lib/settings';
 import { getActiveTemplateForDisplay } from '@/lib/hp-templates';
 
-export const metadata = {
-  title: 'בית חבד הרצליה פיתוח – משכית 22 | זמני תפילה ושיעורי תורה',
-  description: 'בית חב״ד הרצליה פיתוח נמצא ברחוב משכית 22 באזור התעשייה. כאן תמצאו זמני תפילות, שעות פתיחה של חנות היודאיקה, שיעורי תורה, אירועים והוראות הגעה.',
-  alternates: { canonical: origin + '/' },
-};
+export const metadata = { alternates: { canonical: origin + '/' } };
 export const dynamic = 'force-dynamic';
 export const viewport = { colorScheme: 'light dark' };
 

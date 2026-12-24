@@ -7,8 +7,9 @@ const assistant = Assistant({ subsets: ['hebrew'], display: 'swap', variable: '-
 const headingAssistant = Assistant({ subsets: ['hebrew'], display: 'swap', variable: '--contact-heading-font' });
 
 export const metadata = {
-  title: 'צור קשר',
-  description: 'צרו קשר עם בית חב"ד',
+  title: 'בית חבד הרצליה פיתוח | יצירת קשר והוראות הגעה למשכית 22',
+  description: 'מגיעים לבית חב״ד באזור התעשייה בהרצליה פיתוח? כאן תמצאו מפה למשכית 22, קישור לניווט, מספר טלפון ווואטסאפ לבירורים על תפילות ושיעורים.',
+  alternates: { canonical: '/contact' },
 };
 
 const address = siteConfig.contact.address;
@@ -70,7 +71,7 @@ export default function ContactPage() {
 
       <section className={styles.mapSection} id="contact-map" aria-label="מפת הגעה">
         <div className={styles.addressCard}>
-          <div className={styles.mapHeading}><span className={styles.icon}><ContactIcon type="location" /></span><div><h2>נפגשים בבית חב״ד</h2><p>{address}</p></div></div>
+          <div className={styles.mapHeading}><span className={styles.icon}><ContactIcon type="location" /></span><div><h2>איך מגיעים לבית חב״ד הרצליה פיתוח?</h2><p>{address}</p></div></div>
           <a className={styles.directionsLink} href={directionsHref} target="_blank" rel="noopener noreferrer">להוראות הגעה <span aria-hidden="true">↗</span></a>
         </div>
         <iframe
