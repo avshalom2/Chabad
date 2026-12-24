@@ -1,5 +1,6 @@
 'use client';
 
+import { PrivacySettings } from '@/app/VisitorAnalytics';
 import styles from './Footer.module.css';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -65,7 +66,7 @@ export default function Footer({ contactEmail }) {
         </div>
 
         <div className={styles.footerCopy}>
-          <p>© בית חב&quot;ד | כל הזכויות שמורות לא.ש אינטראקטיב</p>
+          <p>© בית חב&quot;ד | כל הזכויות שמורות לא.ש אינטראקטיב · <PrivacySettings /></p>
         </div>
       </div>
     </footer>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { classicFontClasses } from './ClassicHomepageHeader';
 import { siteConfig } from '@/lib/site-config';
+import { PrivacySettings } from '@/app/VisitorAnalytics';
 import styles from './ClassicFooter.module.css';
 
 function ContactIcon({ type }) {
@@ -46,7 +47,7 @@ export default function ClassicFooter({ contactEmail }) {
           <span><strong>בית חב״ד</strong><small>אזור התעשייה הרצליה פיתוח - משכית 22</small></span>
         </Link>
         <p className={styles.motto}>פותחים את הדלת. פותחים את הלב.</p>
-        <p className={styles.copyright}>© בית חב״ד אזור התעשייה הרצליה פיתוח · יחי המלך המשיח</p>
+        <p className={styles.copyright}>© בית חב״ד אזור התעשייה הרצליה פיתוח · יחי המלך המשיח · <PrivacySettings /></p>
       </div>
     </div>
   </footer>;

@@ -12,6 +12,13 @@ function isPublic(path) {
   return path && !/^\/(admin|login|homepage-preview|api)(\/|$)/i.test(path);
 }
 
+export function PrivacySettings() {
+  const path = usePathname();
+  if (!isPublic(path)) return null;
+  return <button type="button" className={styles.settings}
+    onClick={() => window.dispatchEvent(new Event('maskit:privacy'))}>הגדרות פרטיות</button>;
+}
+
 function startMeasurement() {
   window[disabled] = false;
   if (document.getElementById('maskit-google-tag')) return;
@@ -48,6 +55,11 @@ export default function VisitorAnalytics() {
   const path = usePathname();
   const [choice, setChoice] = useState(null);
   const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    const open = () => setEditing(true);
+    window.addEventListener('maskit:privacy', open);
+    return () => window.removeEventListener('maskit:privacy', open);
+  }, []);
 
   useEffect(() => {
     if (!['www.chabadmaskit.org.il', 'chabadmaskit.org.il'].includes(location.hostname)) return;
@@ -82,7 +94,6 @@ export default function VisitorAnalytics() {
 
   if (!choice || !isPublic(path)) return null;
   return <>
-    <button className={styles.settings} onClick={() => setEditing(true)}>הגדרות פרטיות</button>
     {(choice === 'ask' || editing) && (
       <aside className={styles.notice} dir="rtl" aria-label="הגדרות פרטיות">
         <p>האם לאשר שימוש בעוגיות (Cookies)?</p>
