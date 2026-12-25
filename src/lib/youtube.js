@@ -19,7 +19,7 @@ async function fetchPlaylistItems(apiKey, playlistId) {
 
   do {
     const url = new URL(YOUTUBE_PLAYLIST_ITEMS_URL);
-    url.searchParams.set('part', 'snippet');
+    url.searchParams.set('part', 'snippet,status');
     url.searchParams.set('maxResults', '50');
     url.searchParams.set('playlistId', playlistId);
     url.searchParams.set('key', apiKey);
@@ -45,7 +45,10 @@ async function fetchPlaylistItems(apiKey, playlistId) {
   return items;
 }
 
-const hiddenVideoIds = new Set(['XPsodxJzroo']); // יום שישי מחובר 2
+const hiddenVideoIds = new Set([
+  'XPsodxJzroo', // יום שישי מחובר 2
+  'dxZB0MOcgc8', // יום שבת
+]);
 
 export async function getRabbiClassVideos() {
   const apiKey = process.env.YOUTUBE_API_KEY;
@@ -73,6 +76,7 @@ export async function getRabbiClassVideos() {
 
         return items
           .map((item) => {
+            if (item.status?.privacyStatus !== 'public') return null;
             const snippet = item.snippet || {};
             const videoId = snippet.resourceId?.videoId;
             const title = snippet.title || '';
