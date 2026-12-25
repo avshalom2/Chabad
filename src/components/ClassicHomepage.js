@@ -28,7 +28,7 @@ export default function ClassicHomepage({ config, embedded = false }) {
   const has = type => ofType(type).length > 0;
   const render = (type, Component, props = {}) => ofType(type).map(c => <Component key={c.id} categoryId={c.categoryId} categorySlug={c.categorySlug} categoryName={c.categoryName} {...props} />);
   return <div className={`${styles.page} ${classicFontClasses}`} data-homepage-design={embedded ? 'classic-embedded' : 'classic'}>
-    <ClassicHomepageHeader />
+    <ClassicHomepageHeader homeHeading />
 
     <ClassicOpeningSection prayers={render('weekly-prayers', WeeklyPrayerBox, { variant: 'classic' })} store={render('store-hours', StoreHoursBar, { variant: 'classic' })} />
 

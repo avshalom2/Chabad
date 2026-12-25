@@ -61,8 +61,8 @@
   .bodyOpeningIntro { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 0 8px 12px; color: #38262b; --site-font: var(--classic-body-font), Arial, sans-serif; }
   .bodyOpeningIntro .eyebrow { display: flex; align-items: center; gap: 16px; color: #8f754b; font-size: 14px; font-weight: 700; margin: 0 0 30px; }
   .bodyOpeningIntro .eyebrow::before { content: ''; width: 32px; border-top: 1px solid #a98a55; }
-  .bodyOpeningIntro h1 { font-family: var(--classic-heading-font), Arial, sans-serif; font-size: clamp(36px, 3.55cqi, 57px); font-weight: 500; line-height: 1.15; margin: 0 0 25px; }
-  .bodyOpeningIntro h1 em { font-family: inherit; font-style: normal; color: #a98a55; }
+  .bodyOpeningIntro h2 { font-family: var(--classic-heading-font), Arial, sans-serif; font-size: clamp(36px, 3.55cqi, 57px); font-weight: 500; line-height: 1.15; margin: 0 0 25px; }
+  .bodyOpeningIntro h2 em { font-family: inherit; font-style: normal; color: #a98a55; }
   .bodyOpeningIntro > p:not(.eyebrow) { font-size: 19px; line-height: 1.8; color: #77706b; margin: 0 0 30px; }
   .bodyOpeningIntro .address { color: #591b2c; margin-top: auto; font-size: 15px; font-weight: 650; text-decoration: none; }
   .bodyOpeningIntro .address span { font-size: 24px; margin-left: 7px; }
@@ -80,7 +80,7 @@
 @media (prefers-color-scheme: dark) and (max-width: 767px) {
   .bodyRefresh, .bodyOpening { background: #101117; color: #f7f2e8; }
   .bodyOpeningIntro { color: #f7f2e8; }
-  .bodyOpeningIntro .eyebrow, .bodyOpeningIntro h1 em, .bodyOpeningIntro .address { color: #f1c66c; }
+  .bodyOpeningIntro .eyebrow, .bodyOpeningIntro h2 em, .bodyOpeningIntro .address { color: #f1c66c; }
   .bodyOpeningIntro > p:not(.eyebrow) { color: #d6c9bc; }
   .bodyOpening :global([data-homepage-shabbat]),
   .bodyOpening > div > section > div:first-child,

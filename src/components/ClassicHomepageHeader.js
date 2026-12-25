@@ -18,8 +18,9 @@ function categoryHref(category) {
   return /^(https?:|mailto:|tel:|#|\/)/i.test(customUrl) ? customUrl : `/${customUrl}`;
 }
 
-export default function ClassicHomepageHeader({ showStoreMenu = false }) {
+export default function ClassicHomepageHeader({ showStoreMenu = false, homeHeading = false }) {
   const pathname = usePathname();
+  const BrandText = homeHeading ? 'h1' : 'span';
   const homeSectionHref = (id) => `${pathname === '/' || pathname === '/homepage-preview' ? '' : '/'}#${id}`;
   const servicesHref = homeSectionHref('classic-services');
   const learningHref = homeSectionHref('classic-learning');
@@ -86,7 +87,7 @@ export default function ClassicHomepageHeader({ showStoreMenu = false }) {
   return <div data-classic-header>
     <div className={styles.announcement}><span>בית חב״ד אזור התעשייה הרצליה פיתוח <i /> פותחים את הדלת. פותחים את הלב.</span><time>{date}</time></div>
     <header className={styles.navigation}>
-      <Link href="/" className={styles.brand}><img className={styles.brandMark} src="/header-ufaratzta-mark.png" alt="סמל ופרצת" width="43" height="60" /><span><strong>בית חב״ד</strong><small>אזור התעשייה הרצליה פיתוח - משכית 22</small></span></Link>
+      <Link href="/" className={styles.brand}><img className={styles.brandMark} src="/header-ufaratzta-mark.png" alt="סמל ופרצת" width="43" height="60" /><BrandText><strong>בית חב״ד</strong> <small>אזור התעשייה הרצליה פיתוח - משכית 22</small></BrandText></Link>
       <nav aria-label="ניווט דף הבית" className={styles.desktopNav}>
         {showStoreMenu && <div className={`${navigationStyles.menuItem} ${styles.storeMenu}`}>
           <Link href={storeHref}>חנות חב״ד</Link>
