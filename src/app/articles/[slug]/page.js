@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }) {
   }
 
   const related = await getRelatedArticles(article.category_id, article.id, 5);
-  if (article.slug === 'parashat-vayechi-blessing') {
+  if (article.category_slug === 'weekly-torah-portion' && ['parashat-vayechi-blessing', 'parashat-vaetchanan-listening-with-the-heart'].includes(article.slug)) {
     return <ParshaReading article={article} related={related} />;
   }
   const isTanya = article.category_slug === 'tanya-yomi';
