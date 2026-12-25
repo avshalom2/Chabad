@@ -1,3 +1,4 @@
+import ParshaReading from './ParshaReading';
 import { syncedLesson } from '@/lib/tanya-sync';
 import SyncedLesson from './SyncedLesson';
 import LessonBody from './LessonBody';
@@ -36,6 +37,9 @@ export default async function ArticlePage({ params }) {
   }
 
   const related = await getRelatedArticles(article.category_id, article.id, 5);
+  if (article.slug === 'parashat-vayechi-blessing') {
+    return <ParshaReading article={article} related={related} />;
+  }
   const isTanya = article.category_slug === 'tanya-yomi';
   const videoId = isTanya && lessonVideoId(article.content);
   const lesson = syncedLesson(videoId, article.content);
