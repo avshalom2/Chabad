@@ -45,6 +45,8 @@ async function fetchPlaylistItems(apiKey, playlistId) {
   return items;
 }
 
+const hiddenVideoIds = new Set(['XPsodxJzroo']); // יום שישי מחובר 2
+
 export async function getRabbiClassVideos() {
   const apiKey = process.env.YOUTUBE_API_KEY;
   const playlists = siteConfig.youtube.rabbiClassPlaylists?.length
@@ -75,7 +77,7 @@ export async function getRabbiClassVideos() {
             const videoId = snippet.resourceId?.videoId;
             const title = snippet.title || '';
 
-            if (!videoId || title === 'Private video' || title === 'Deleted video') {
+            if (!videoId || hiddenVideoIds.has(videoId) || title === 'Private video' || title === 'Deleted video') {
               return null;
             }
 
