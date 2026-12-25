@@ -14,7 +14,9 @@ function categoryHref(category) {
 }
 
 export default function CategoryContent({ category, mainArticle, articles, total, subcategoryOverview }) {
-  const readMoreLabel = category.slug === 'tanya-yomi' ? 'לשיעור' : 'לכתבה';
+  const readMoreLabel = category.slug === 'weekly-torah-portion'
+    ? 'לקריאת דבר התורה'
+    : category.slug === 'tanya-yomi' ? 'לשיעור' : 'לכתבה';
   // Use default_columns from category if available, otherwise 3
   const defaultColumns = category.default_columns ? parseInt(category.default_columns) : 3;
   const isAutoFit = defaultColumns === -1;
