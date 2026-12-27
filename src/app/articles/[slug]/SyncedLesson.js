@@ -13,7 +13,7 @@ function send(frame, command) {
   frame.contentWindow?.postMessage(JSON.stringify({ id: 1, channel: 'widget', ...command }), host);
 }
 
-export default function SyncedLesson({ videoId, title, cues, sources }) {
+export default function SyncedLesson({ videoId, title, cues, sources, chapter }) {
   const frame = useRef(null);
 
   const list = useRef(null);
@@ -127,7 +127,7 @@ export default function SyncedLesson({ videoId, title, cues, sources }) {
     <iframe ref={frame} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       allowFullScreen src={`${host}/embed/${videoId}?enablejsapi=1&playsinline=1&rel=0`} />
     <div className={styles.source} key={source.from}>
-      <strong>לשון התניא · פרק ט׳</strong>
+      <strong>לשון התניא · פרק {chapter}</strong>
       <blockquote>{source.text}</blockquote>
     </div>
     <div className={styles.bar}>

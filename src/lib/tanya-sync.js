@@ -1,3 +1,4 @@
+import chapterTenC from './transcripts/O5apuEbvmgY.json' with { type: 'json' };
 import partC from "./transcripts/Jn8kGjTad9I.json" with { type: "json" };
 import partB from './transcripts/ScKwadBzjLU.json' with { type: 'json' };
 
@@ -13,13 +14,14 @@ const partBPassages = [
 ];
 
 const lessons = {
+  O5apuEbvmgY: { chapter: 'י׳', cues: chapterTenC, passages: [0, 4, 9, 13, 23, 29, 34, 39, 42].map(from => [[from]]) },
   ScKwadBzjLU: { cues: partB, passages: partBPassages },
   Jn8kGjTad9I: { cues: partC, passages: [0, 6, 9, 15, 24, 28, 32, 34].map(from => [[from]]) },
 };
 
 export function syncedLesson(videoId, html) {
   if (!Object.hasOwn(lessons, videoId)) return null;
-  const { cues, passages } = lessons[videoId];
+  const { cues, passages, chapter = 'ט׳' } = lessons[videoId];
   const quotes = [...html.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi)];
   if (quotes.length !== passages.length) return null;
   const sources = [];
@@ -32,5 +34,5 @@ export function syncedLesson(videoId, html) {
     }
     parts.forEach(([from], j) => sources.push({ from, text: text.slice(offsets[j], offsets[j+1]).trim() }));
   }
-  return { cues, sources };
+  return { cues, sources, chapter };
 }
