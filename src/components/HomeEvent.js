@@ -82,7 +82,11 @@ export default function HomeEvent({ children }) {
     </div>
     {count > 1 && <div className={styles.controls}>
       <button type="button" aria-label={paused ? 'הפעלת מעבר אוטומטי' : 'השהיית מעבר אוטומטי'}
-        onClick={() => setPaused(!paused)}>{paused ? '▶' : 'Ⅱ'}</button>
+        onClick={() => setPaused(!paused)}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d={paused ? 'M3 1L15 8L3 15Z' : 'M3 2h3v12H3zM10 2h3v12h-3z'} />
+        </svg>
+      </button>
       {events.map((item, i) => <button type="button" key={item.id}
         aria-label={item.title} aria-current={i === current} onClick={() => select(i)}><span /></button>)}
     </div>}
