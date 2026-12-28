@@ -62,8 +62,8 @@ export async function generateMetadata({ params }) {
   const article = await visibleArticle(slug);
   if (!article) return { title: 'כתבה לא נמצאה' };
   const description = article.short_description || article.excerpt || 'בית חב״ד אזור התעשייה הרצליה פיתוח – תוכן ופעילות לקהילה';
-  const title = article.slug === 'mezuzah-uk24181'
-    ? 'בית מזוזה מזכוכית 12 ס״מ בעיצוב בועות | חנות חב״ד הרצליה פיתוח'
+  const title = article.category_type === 'products' && productSku(article.slug)
+    ? article.title.replace(' – ', ' ') + ' | חנות חב״ד הרצליה פיתוח'
     : article.title;
   const image = article.featured_image || '/header-chabad-wordmark.png';
   return {
