@@ -62,12 +62,15 @@ export async function generateMetadata({ params }) {
   const article = await visibleArticle(slug);
   if (!article) return { title: 'כתבה לא נמצאה' };
   const description = article.short_description || article.excerpt || 'בית חב״ד אזור התעשייה הרצליה פיתוח – תוכן ופעילות לקהילה';
+  const title = article.slug === 'mezuzah-uk24181'
+    ? 'בית מזוזה מזכוכית 12 ס״מ בעיצוב בועות | חנות חב״ד הרצליה פיתוח'
+    : article.title;
   const image = article.featured_image || '/header-chabad-wordmark.png';
   return {
-    title: article.title,
+    title,
     description,
-    openGraph: { type: 'article', title: article.title, description, images: [{ url: image }] },
-    twitter: { card: 'summary_large_image', title: article.title, description, images: [image] },
+    openGraph: { type: 'article', title, description, images: [{ url: image }] },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
 
