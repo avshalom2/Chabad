@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/glass.mjs && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "migrate:table": "node migrate-table-to-postgres.js"
