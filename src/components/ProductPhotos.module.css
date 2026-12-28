@@ -1,8 +1,13 @@
 .page {max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px);color:#35242a}
 .page nav {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;font-size:15px;color:#68192d}
 .layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5%;align-items:start}
-.info {line-height:1.8;font-size:18px}
-.info h1 {color:#65182d;font-size:clamp(24px,3vw,36px);line-height:1.25;padding-bottom:20px;border-bottom:2px solid #bd9557}
+.info {line-height:1.7;font-size:17px}
+.info > strong:first-child {display:inline-block;font-size:13px;color:#695a53;margin-bottom:12px}
+.info h1 {color:#65182d;font-size:clamp(23px,2vw,29px);line-height:1.3;text-wrap:balance;margin:0 0 18px}
+.info h1::after {content:"";display:block;width:44px;height:2px;background:#bd9557;margin-top:16px}
+.info p {margin:0}
+.info p + p {margin-top:14px}
+.info p:has(bdi) {font-size:14px;color:#695a53}
 .gallery {display:grid;grid-template-columns:16% minmax(0,1fr);gap:12px}
 .gallery button {padding:4px;background:white;border:1px solid #e6ded9;border-radius:10px;cursor:pointer;overflow:hidden}
 .gallery img {width:100%;height:100%;object-fit:contain;display:block}
