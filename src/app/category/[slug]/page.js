@@ -1,4 +1,3 @@
-import { siteConfig } from '@/lib/site-config';
 import { getCurrentUserSession } from '@/lib/auth-session';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -110,7 +109,7 @@ export default async function CategoryPage({ params, searchParams }) {
         {childCategories.map(cat => <Link key={cat.id} className={styles.siblingPill} href={categoryHref(cat)}>{cat.name}</Link>)}
       </nav>}
       {/* Content - with column selector for products */}
-      {(!childCategories.length || count > 0) && <CategoryContent phone={siteConfig.contact.whatsappPhone} category={category} mainArticle={page === 1 ? mainArticle : null} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />}
+      {(!childCategories.length || count > 0) && <CategoryContent category={category} mainArticle={page === 1 ? mainArticle : null} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />}
       {(products || slug === 'tanya-yomi') && total > 20 && (
         <nav aria-label="עמודים" style={{display:'flex',gap:'2rem',justifyContent:'center'}}>
           {page > 1 && <Link href={`?page=${page - 1}${preview ? "&preview=1" : ""}`}>{products ? "הקודם" : "שיעורים חדשים יותר"}</Link>}
