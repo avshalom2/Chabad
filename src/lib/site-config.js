@@ -4,8 +4,8 @@ const defaultWhatsAppPhone = '0522523430';
 const defaultContactAddress = 'משכית 22, הרצליה פיתוח';
 
 function normalizeWhatsAppPhone(value) {
-  const digits = String(value || '').replace(/\D/g, '');
-  if (!digits) return defaultWhatsAppPhone;
+  const digits = String(value || defaultWhatsAppPhone).replace(/\D/g, '');
+  if (!digits) return normalizeWhatsAppPhone(defaultWhatsAppPhone);
   if (digits.startsWith('00')) return digits.slice(2);
   if (digits.startsWith('0')) return `972${digits.slice(1)}`;
   return digits;

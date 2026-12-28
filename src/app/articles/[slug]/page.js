@@ -1,3 +1,5 @@
+import ProductInquiry from '@/components/ProductInquiry';
+import { productSku } from '@/lib/product-inquiry';
 import { cache } from 'react';
 import { getCurrentUserSession } from '@/lib/auth-session';
 import { getCategories } from '@/lib/categories';
@@ -35,7 +37,7 @@ async function Product({ article, categories }) {
     path.unshift(current);
     current = byId.get(String(current.parent_id));
   }
-  const sku = article.slug.match(/^mezuzah-(uk[0-9]+)$/i)?.[1].toUpperCase();
+  const sku = productSku(article.slug);
   return <main dir="rtl" className={product.page}>
     <nav aria-label="נתיב המוצר">
       <Link href="/">ראשי</Link>
@@ -49,6 +51,7 @@ async function Product({ article, categories }) {
         <h1>{article.title}</h1>
         {article.price != null && <strong>₪{Number(article.price).toFixed(2)}</strong>}
         <div dangerouslySetInnerHTML={{ __html: article.content }} />
+        <ProductInquiry article={article} phone={siteConfig.contact.whatsappPhone} />
       </section>
     </div>
   </main>;

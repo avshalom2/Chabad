@@ -1,5 +1,6 @@
 'use client';
 
+import ProductInquiry from '@/components/ProductInquiry';
 import { useState } from 'react';
 import Link from 'next/link';
 import NewsLayout from './NewsLayout.js';
@@ -13,7 +14,7 @@ function categoryHref(category) {
   return `/${customUrl}`;
 }
 
-export default function CategoryContent({ category, mainArticle, articles, total, subcategoryOverview }) {
+export default function CategoryContent({ phone, category, mainArticle, articles, total, subcategoryOverview }) {
   const readMoreLabel = category.slug === 'weekly-torah-portion'
     ? 'לקריאת דבר התורה'
     : category.slug === 'tanya-yomi' ? 'לשיעור' : 'לכתבה';
@@ -195,19 +196,8 @@ export default function CategoryContent({ category, mainArticle, articles, total
 
                   {/* Action button */}
                   <div className={productStyles.productActions}>
-                    {article.stock === 0 ? (
-                      <span className={`${productStyles.addToCartBtn} ${productStyles.outOfStock}`}>
-                        אזל המלאי
-                      </span>
-                    ) : article.is_purchasable ? (
-                      <Link href={`/articles/${article.slug}`} className={`${productStyles.addToCartBtn} ${productStyles.addToCartBtnPrimary}`}>
-                        הוספה לסל
-                      </Link>
-                    ) : (
-                      <Link href={`/articles/${article.slug}`} className={productStyles.addToCartBtn}>
-                        מידע נוסף
-                      </Link>
-                    )}
+                    {article.stock === 0 && <p>אזל המלאי</p>}
+                    <ProductInquiry article={article} phone={phone} />
                   </div>
                 </>
               ) : (
