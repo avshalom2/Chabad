@@ -1,3 +1,4 @@
+import { getCurrentUserSession } from '@/lib/auth-session';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getArticlesByCategorySlug, getParentCategoryOverview } from '@/lib/articles.js';
@@ -21,9 +22,11 @@ export async function generateMetadata({ params }) {
 
 export default async function CategoryPage({ params, searchParams }) {
   const { slug } = await params;
-  const page = slug === 'tanya-yomi' ? Number((await searchParams)?.page || 1) : 1;
+  const query = await searchParams;
+  const preview = query?.preview === '1' && Boolean(await getCurrentUserSession());
+  const page = Number(query?.page || 1);
   if (!Number.isSafeInteger(page) || page < 1 || page > 100000) notFound();
-  const { category, mainArticle, articles, total } = await getArticlesByCategorySlug(slug, { offset: (page - 1) * 20 });
+  const { category, mainArticle, articles, total } = await getArticlesByCategorySlug(slug, { offset: (page - 1) * 20, preview });
   if (page > 1 && !articles.length) notFound();
   if (slug === 'tanya-yomi') {
     for (const article of articles) article.short_description_image_url ||= article.featured_image;
@@ -31,6 +34,8 @@ export default async function CategoryPage({ params, searchParams }) {
 
   if (!category) notFound();
 
+  const products = category.type_slug === 'products';
+  const childCategories = products && category.parent_id ? await getSiblingCategories(category.id) : [];
   const count = total + (mainArticle ? 1 : 0);
   const customUrl = typeof category.custom_url === 'string' ? category.custom_url.trim() : '';
   if (customUrl && customUrl !== `/category/${category.slug}`) {
@@ -99,12 +104,16 @@ export default async function CategoryPage({ params, searchParams }) {
         </nav>
       )}
 
+      {preview && products && <p>תצוגה מקדימה למנהלים · כולל טיוטות</p>}
+      {childCategories.length > 0 && <nav className={styles.siblingNav}>
+        {childCategories.map(cat => <Link key={cat.id} className={styles.siblingPill} href={categoryHref(cat)}>{cat.name}</Link>)}
+      </nav>}
       {/* Content - with column selector for products */}
-      <CategoryContent category={category} mainArticle={page === 1 ? mainArticle : null} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />
-      {slug === 'tanya-yomi' && total > 20 && (
-        <nav aria-label="עמודי התניא היומי" style={{display:'flex',gap:'2rem',justifyContent:'center'}}>
-          {page > 1 && <Link href={`?page=${page - 1}`}>שיעורים חדשים יותר</Link>}
-          {page * 20 < total && <Link href={`?page=${page + 1}`}>שיעורים קודמים</Link>}
+      {(!childCategories.length || count > 0) && <CategoryContent category={category} mainArticle={page === 1 ? mainArticle : null} articles={articles} total={total} subcategoryOverview={subcategoryOverview} />}
+      {(products || slug === 'tanya-yomi') && total > 20 && (
+        <nav aria-label="עמודים" style={{display:'flex',gap:'2rem',justifyContent:'center'}}>
+          {page > 1 && <Link href={`?page=${page - 1}${preview ? "&preview=1" : ""}`}>{products ? "הקודם" : "שיעורים חדשים יותר"}</Link>}
+          {page * 20 < total && <Link href={`?page=${page + 1}${preview ? "&preview=1" : ""}`}>{products ? "הבא" : "שיעורים קודמים"}</Link>}
         </nav>
       )}
     </div>

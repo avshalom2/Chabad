@@ -162,6 +162,7 @@ export default function EditArticlePage() {
       <div className={styles.header}>
         <a href="/admin/articles" className={styles.backLink}>← חזור לכתבות</a>
         <h1>עריכת כתבה</h1>
+        {form.slug && <a href={`/articles/${encodeURIComponent(form.slug)}`} target="_blank" rel="noopener noreferrer">תצוגה מקדימה של הגרסה השמורה</a>}
       </div>
 
       <form onSubmit={handleSubmit} className={styles.form}>

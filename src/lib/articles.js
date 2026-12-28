@@ -147,11 +147,11 @@ export async function getArticleBySlug(slugOrId) {
   if (isNumeric) {
     return queryFirst(
       pool,
-      `SELECT a.*, c.name AS category_name, c.slug AS category_slug,
+      `SELECT a.*, c.name AS category_name, c.slug AS category_slug, ct.slug AS category_type,
               u.display_name AS author_name
        FROM articles a
        JOIN categories c ON c.id = a.category_id
-       LEFT JOIN users u ON u.id = a.author_id
+       JOIN category_types ct ON ct.id=c.category_type_id LEFT JOIN users u ON u.id = a.author_id
        WHERE a.id = ?`,
       [slugOrId]
     );
@@ -159,11 +159,11 @@ export async function getArticleBySlug(slugOrId) {
 
   return queryFirst(
     pool,
-    `SELECT a.*, c.name AS category_name, c.slug AS category_slug,
+    `SELECT a.*, c.name AS category_name, c.slug AS category_slug, ct.slug AS category_type,
             u.display_name AS author_name
      FROM articles a
      JOIN categories c ON c.id = a.category_id
-     LEFT JOIN users u ON u.id = a.author_id
+     JOIN category_types ct ON ct.id=c.category_type_id LEFT JOIN users u ON u.id = a.author_id
      WHERE a.slug = ?`,
     [slugOrId]
   );
@@ -317,7 +317,7 @@ export async function getRelatedArticles(categoryId, excludeId, limit = 5) {
   }
 }
 
-export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 } = {}) {
+export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0, preview = false } = {}) {
   const pool = await getPool();
   const category = await queryFirstWithCustomUrlFallback(
     pool,
@@ -359,6 +359,7 @@ export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 }
     );
   }
 
+  const statuses = preview && category.type_slug === 'products' ? "IN ('published','draft')" : "= 'published'";
   const inPlaceholders = categoryIds.map(() => '?').join(', ');
 
   const mainArticle = await queryFirst(
@@ -372,7 +373,7 @@ export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 }
      FROM articles a
      JOIN categories c ON c.id = a.category_id
      ${shortDescriptionImageJoin('a')}
-     WHERE a.status = 'published' AND a.is_main_article = ? AND a.category_id IN (${inPlaceholders})
+     WHERE a.status ${statuses} AND a.is_main_article = ? AND a.category_id IN (${inPlaceholders})
      LIMIT 1`,
     [mainArticleFlag(true), ...categoryIds]
   );
@@ -388,7 +389,7 @@ export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 }
      FROM articles a
      JOIN categories c ON c.id = a.category_id
      ${shortDescriptionImageJoin('a')}
-     WHERE a.status = 'published' AND a.is_main_article = ? AND a.category_id IN (${inPlaceholders})
+     WHERE a.status ${statuses} AND a.is_main_article = ? AND a.category_id IN (${inPlaceholders})
      ORDER BY ${['tanya-yomi', 'weekly-torah-portion'].includes(slug) ? 'a.published_at DESC, a.id DESC' : 'a.sort_order IS NULL ASC, a.sort_order ASC, a.title ASC'}
      LIMIT ? OFFSET ?`,
     [mainArticleFlag(false), ...categoryIds, limit, offset]
@@ -398,7 +399,7 @@ export async function getArticlesByCategorySlug(slug, { limit = 20, offset = 0 }
     pool,
     `SELECT COUNT(*) AS total
      FROM articles
-     WHERE status = 'published' AND is_main_article = ? AND category_id IN (${inPlaceholders})`,
+     WHERE status ${statuses} AND is_main_article = ? AND category_id IN (${inPlaceholders})`,
     [mainArticleFlag(false), ...categoryIds]
   );
 

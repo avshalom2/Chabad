@@ -1,0 +1,23 @@
+.page {max-width:1160px;margin:auto;padding:clamp(16px,4vw,48px);color:#35242a}
+.page nav {display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;font-size:15px;color:#68192d}
+.layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5%;align-items:start}
+.info {line-height:1.8;font-size:18px}
+.info h1 {color:#65182d;font-size:clamp(24px,3vw,36px);line-height:1.25;padding-bottom:20px;border-bottom:2px solid #bd9557}
+.gallery {display:grid;grid-template-columns:16% minmax(0,1fr);gap:12px}
+.gallery button {padding:4px;background:white;border:1px solid #e6ded9;border-radius:10px;cursor:pointer;overflow:hidden}
+.gallery img {width:100%;height:100%;object-fit:contain;display:block}
+.strip {display:flex;flex-direction:column;gap:10px}
+.strip button {width:100%;aspect-ratio:1}
+.strip button[aria-pressed=true] {border-color:#65182d;box-shadow:0 0 0 1px #65182d}
+.gallery .hero {cursor:zoom-in;height:min(64vh,590px)}
+.gallery dialog {padding:0;margin:auto;border:none;border-radius:12px}
+.gallery dialog::backdrop {background:#21131ac9}
+.gallery dialog button {position:absolute;top:10px;right:10px;font-size:26px;width:44px}
+.gallery dialog img {width:90vw;height:88dvh}
+@media(max-width:760px){
+.layout,.gallery {grid-template-columns:minmax(0,1fr);gap:16px}
+.gallery .hero {grid-row:1;height:43vh}
+.strip {flex-direction:row;overflow:auto;padding:3px}
+.strip button {flex:0 0 18%;width:18%}
+.page nav {margin-bottom:16px}
+}

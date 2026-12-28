@@ -1,3 +1,9 @@
+import { cache } from 'react';
+import { getCurrentUserSession } from '@/lib/auth-session';
+import { getCategories } from '@/lib/categories';
+import { getArticleImages } from '@/lib/articles';
+import ProductPhotos from '@/components/ProductPhotos';
+import product from '@/components/ProductPhotos.module.css';
 import ParshaReading from './ParshaReading';
 import { syncedLesson } from '@/lib/tanya-sync';
 import SyncedLesson from './SyncedLesson';
@@ -12,9 +18,45 @@ import ContactForm from '@/components/ContactForm';
 import { siteConfig } from '@/lib/site-config';
 import styles from './article.module.css';
 
+const visibleArticle = cache(async slug => {
+  const article = await getArticleBySlug(slug);
+  if (!article || (article.status !== 'published' && !await getCurrentUserSession())) return null;
+  return article;
+});
+
+async function Product({ article, categories }) {
+  const photos = await getArticleImages(article.id);
+  const cover = photos.findIndex(photo => Number(photo.id) === Number(article.short_description_image));
+  if (cover > 0) photos.unshift(...photos.splice(cover, 1));
+  const path = [];
+  const byId = new Map(categories.map(cat => [String(cat.id), cat]));
+  let current = byId.get(String(article.category_id));
+  while (current && !path.includes(current)) {
+    path.unshift(current);
+    current = byId.get(String(current.parent_id));
+  }
+  const sku = article.slug.match(/^mezuzah-(uk[0-9]+)$/i)?.[1].toUpperCase();
+  return <main dir="rtl" className={product.page}>
+    <nav aria-label="נתיב המוצר">
+      <Link href="/">ראשי</Link>
+      {path.map(cat => <span key={cat.id}> / <Link href={`/category/${cat.slug}`}>{cat.name}</Link></span>)}
+      <span> / {sku || article.title}</span>
+    </nav>
+    <div className={product.layout}>
+      <ProductPhotos photos={photos} title={article.title} />
+      <section className={product.info}>
+        {article.status !== 'published' && <strong>תצוגה מקדימה למנהלים</strong>}
+        <h1>{article.title}</h1>
+        {article.price != null && <strong>₪{Number(article.price).toFixed(2)}</strong>}
+        <div dangerouslySetInnerHTML={{ __html: article.content }} />
+      </section>
+    </div>
+  </main>;
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const article = await visibleArticle(slug);
   if (!article) return { title: 'כתבה לא נמצאה' };
   const description = article.short_description || article.excerpt || 'בית חב״ד אזור התעשייה הרצליה פיתוח – תוכן ופעילות לקהילה';
   const image = article.featured_image || '/header-chabad-wordmark.png';
@@ -28,12 +70,16 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params;
-  const article = await getArticleBySlug(slug);
+  const article = await visibleArticle(slug);
 
   if (!article) notFound();
 
   if (article.is_free_html) {
     return <main dir="rtl" dangerouslySetInnerHTML={{ __html: article.content || '' }} />;
+  }
+
+  if (article.category_type === 'products') {
+    return <Product article={article} categories={await getCategories({ activeOnly: false })} />;
   }
 
   const related = await getRelatedArticles(article.category_id, article.id, 5);
