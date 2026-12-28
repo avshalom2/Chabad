@@ -1,3 +1,4 @@
+import { storeNavigation } from '@/lib/categories';
 import { getPool } from '@/lib/db.js';
 
 function isPostgres() {
@@ -66,6 +67,12 @@ export async function GET() {
 
     const categoriesWithSubs = await Promise.all(
       parentCategories.map(async (parent) => {
+        if (parent.slug === 'store') {
+          const store = await storeNavigation();
+          if (!store) return null;
+          return { ...parent, custom_url: store.custom_url,
+            subs: store.subs.map(({ id, name, slug, custom_url }) => ({ id, name, slug, custom_url })) };
+        }
         const subs = await queryCategoryLinks(
           pool,
           `
@@ -94,7 +101,7 @@ export async function GET() {
       })
     );
 
-    return Response.json({ categories: categoriesWithSubs });
+    return Response.json({ categories: categoriesWithSubs.filter(Boolean) });
   } catch (error) {
     console.error('Failed to fetch navigation categories:', error);
     return Response.json(

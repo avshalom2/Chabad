@@ -304,3 +304,22 @@ export async function getCategoryTypes() {
   const [rows] = await pool.query('SELECT * FROM category_types ORDER BY name ASC');
   return rows;
 }
+
+// Keep the group label while routing to its first populated product listing.
+export async function storeNavigation() {
+  const pool = await getPool();
+  const result = await pool.query(`
+    SELECT c.id, c.parent_id, c.slug, c.name,
+      EXISTS(SELECT 1 FROM articles a WHERE a.category_id=c.id AND a.status='published') AS populated
+    FROM categories c WHERE c.is_active AND c.is_menu
+    ORDER BY c.sort_order, c.name, c.id`);
+  const rows = isPostgres() ? result.rows : result[0];
+  function branch(row) {
+    const subs = rows.filter(c => c.parent_id === row.id).map(branch).filter(Boolean);
+    if (!subs.length && !row.populated) return null;
+    const custom_url = subs[0]?.custom_url || '/category/' + row.slug;
+    return { ...row, custom_url, subs };
+  }
+  const root = rows.find(c => c.slug === 'store' && c.parent_id == null);
+  return root && branch(root);
+}

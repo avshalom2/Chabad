@@ -18,7 +18,7 @@ function categoryHref(category) {
   return /^(https?:|mailto:|tel:|#|\/)/i.test(customUrl) ? customUrl : `/${customUrl}`;
 }
 
-export default function ClassicHomepageHeader({ showStoreMenu = false, homeHeading = false }) {
+export default function ClassicHomepageHeader({ showStoreMenu = true, homeHeading = false }) {
   const pathname = usePathname();
   const BrandText = homeHeading ? 'h1' : 'span';
   const homeSectionHref = (id) => `${pathname === '/' || pathname === '/homepage-preview' ? '' : '/'}#${id}`;
@@ -89,7 +89,7 @@ export default function ClassicHomepageHeader({ showStoreMenu = false, homeHeadi
     <header className={styles.navigation}>
       <Link href="/" className={styles.brand}><img className={styles.brandMark} src="/header-ufaratzta-mark.png" alt="סמל ופרצת" width="43" height="60" /><BrandText><strong>בית חב״ד</strong> <small>אזור התעשייה הרצליה פיתוח - משכית 22</small></BrandText></Link>
       <nav aria-label="ניווט דף הבית" className={styles.desktopNav}>
-        {showStoreMenu && <div className={`${navigationStyles.menuItem} ${styles.storeMenu}`}>
+        {showStoreMenu && store && <div className={`${navigationStyles.menuItem} ${styles.storeMenu}`}>
           <Link href={storeHref}>חנות חב״ד</Link>
           {!!store?.subs?.length && <div className={navigationStyles.dropdown}>{storeLinks}</div>}
         </div>}
@@ -101,7 +101,7 @@ export default function ClassicHomepageHeader({ showStoreMenu = false, homeHeadi
         <button type="button" className={styles.mobileCloseButton} aria-label="סגור תפריט" onClick={() => { setMenuOpen(false); setStoreExpanded(false); setServicesExpanded(false); setLearningExpanded(false); }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
-        {showStoreMenu && <div>
+        {showStoreMenu && store && <div>
           {store?.subs?.length ? <button className={navigationStyles.mobileParentButton} aria-expanded={storeExpanded} onClick={() => { setStoreExpanded(!storeExpanded); setServicesExpanded(false); setLearningExpanded(false); }}>חנות חב״ד</button> : <Link href={storeHref}>חנות חב״ד</Link>}
           {storeExpanded && <div className={navigationStyles.mobileSubmenu}>{store.subs.map(sub => <Link key={sub.id} href={categoryHref(sub)} className={navigationStyles.mobileSubLink}>{sub.name}</Link>)}</div>}
         </div>}

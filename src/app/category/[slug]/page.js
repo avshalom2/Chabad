@@ -2,7 +2,7 @@ import { getCurrentUserSession } from '@/lib/auth-session';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { getArticlesByCategorySlug, getParentCategoryOverview } from '@/lib/articles.js';
-import { getSiblingCategories } from '@/lib/categories.js';
+import { getSiblingCategories, storeNavigation } from '@/lib/categories.js';
 import CategoryContent from './CategoryContent.js';
 import styles from './category.module.css';
 
@@ -35,6 +35,11 @@ export default async function CategoryPage({ params, searchParams }) {
   if (!category) notFound();
 
   const products = category.type_slug === 'products';
+  const store = !preview && (products || slug === 'store') ? await storeNavigation() : null;
+  const group = store?.subs.find(item => item.slug === slug);
+  const destination = slug === 'store' ? store?.custom_url : group?.custom_url;
+  if (destination && destination !== '/category/' + slug) redirect(destination);
+  const siblings = store?.subs.find(item => item.id === category.parent_id)?.subs;
   const childCategories = products && category.parent_id ? await getSiblingCategories(category.id) : [];
   const count = total + (mainArticle ? 1 : 0);
   const customUrl = typeof category.custom_url === 'string' ? category.custom_url.trim() : '';
@@ -48,9 +53,9 @@ export default async function CategoryPage({ params, searchParams }) {
     subcategoryOverview = await getParentCategoryOverview(slug);
   }
 
-  const siblingCategories = category.parent_id
+  const siblingCategories = siblings ?? (category.parent_id
     ? await getSiblingCategories(category.parent_id)
-    : [];
+    : []);
 
   return (
     <div className={styles.page}>
