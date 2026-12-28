@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAdminFeedback } from '@/components/AdminFeedbackProvider.js';
 import styles from './articles.module.css';
 
@@ -85,39 +85,69 @@ const ArticleTable = ({ articles }) => (
 export default function ArticlesPage() {
   const { confirm, notify } = useAdminFeedback();
   const [articles, setArticles] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [expandedGroups, setExpandedGroups] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
     async function fetchArticles() {
-      const res = await fetch('/api/admin/articles');
-      const data = await res.json();
-      setArticles(Array.isArray(data) ? data : []);
-      setLoading(false);
+      try {
+        const responses = await Promise.all(['/api/admin/articles', '/api/admin/categories'].map(url => fetch(url)));
+        if (responses.some(res => !res.ok)) throw new Error();
+        const [items, tree] = await Promise.all(responses.map(res => res.json()));
+        setArticles(items);
+        setCategories(tree.categories);
+      } catch {
+        setError('טעינת הכתבות והקטגוריות נכשלה. נסו לרענן את הדף.');
+      } finally {
+        setLoading(false);
+      }
     }
     fetchArticles();
   }, []);
 
-  const grouped = (articles || []).reduce((acc, article) => {
-    const parentName = article.parent_category_name || article.category_name;
-    const categoryName = article.parent_category_name ? article.category_name : null;
-    if (!acc[parentName]) acc[parentName] = {};
-    const key = categoryName || '__direct__';
-    if (!acc[parentName][key]) acc[parentName][key] = [];
-    acc[parentName][key].push(article);
-    return acc;
-  }, {});
+  const roots = useMemo(() => {
+    const byCategory = new Map();
+    for (const article of articles) {
+      const key = String(article.category_id);
+      if (!byCategory.has(key)) byCategory.set(key, []);
+      byCategory.get(key).push(article);
+    }
+    function populate(nodes) {
+      return nodes.map(({ id, name, children }) => ({
+        id, name, children: populate(children),
+        items: sortArticlesByManualOrder(byCategory.get(String(id)) || []),
+      })).filter(node => node.items.length || node.children.length)
+        .sort((a, b) => a.name.localeCompare(b.name, 'he'));
+    }
+    return populate(categories.filter(category => category.level === 0));
+  }, [articles, categories]);
 
-  const sortedParents = Object.keys(grouped).sort();
-
-  const toggleGroup = (key) => {
-    setExpandedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  const countArticles = (parentName) => {
-    return Object.values(grouped[parentName] || {}).reduce((sum, arr) => sum + arr.length, 0);
-  };
+  function renderGroup({ id, name, items, children }, nested = false) {
+    const open = Boolean(expandedGroups[id]);
+    return (
+      <div key={id} className={nested ? styles.nestedAccordionItem : `${styles.accordionItem} ${open ? styles.accordionItemOpen : ''}`}>
+        <button type="button" aria-expanded={open}
+          className={nested ? styles.nestedAccordionHeader : styles.accordionHeader}
+          onClick={() => setExpandedGroups(prev => ({ ...prev, [id]: !prev[id] }))}>
+          <span className={styles.accordionHeaderRight}>
+            {!nested && <CategoryIcon name={name} />}
+            <span className={nested ? styles.nestedAccordionTitle : styles.accordionTitle}>{name}</span>
+          </span>
+          <span className={`${styles.accordionChevron} ${open ? styles.chevronOpen : ''}`}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        {open && (
+          <div className={nested ? styles.nestedAccordionContent : styles.accordionContent}>
+            {items.length > 0 && <div style={{ overflowX: 'auto' }}><ArticleTable articles={items} /></div>}
+            {children.map(child => renderGroup(child, true))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   async function handlePageClick(event) {
     const deleteLink = event.target.closest('a[href^="/admin/articles/"][href$="/delete"]');
@@ -188,7 +218,7 @@ export default function ArticlesPage() {
 
       {error && <div className={styles.error}>{error}</div>}
 
-      {articles.length === 0 ? (
+      {error && !articles.length ? null : articles.length === 0 ? (
         <div className={styles.emptyState}>
           <div className={styles.emptyIcon}>📄</div>
           <p>אין כתבות עדיין.</p>
@@ -196,56 +226,7 @@ export default function ArticlesPage() {
         </div>
       ) : (
         <div className={styles.accordionView}>
-          {sortedParents.map((parentName) => {
-            const parentKey = `parent-${parentName}`;
-            const subCategories = Object.keys(grouped[parentName]).sort();
-            const isExpanded = expandedGroups[parentKey];
-            const count = countArticles(parentName);
-
-            return (
-              <div key={parentKey} className={`${styles.accordionItem} ${isExpanded ? styles.accordionItemOpen : ''}`}>
-                <button className={styles.accordionHeader} onClick={() => toggleGroup(parentKey)}>
-                  <div className={styles.accordionHeaderRight}>
-                    <CategoryIcon name={parentName} />
-                    <span className={styles.accordionTitle}>{parentName}</span>
-                  </div>
-                  <span className={`${styles.accordionChevron} ${isExpanded ? styles.chevronOpen : ''}`}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                  </span>
-                </button>
-
-                {isExpanded && (
-                  <div className={styles.accordionContent}>
-                    {subCategories.length === 1 && subCategories[0] === '__direct__' ? (
-                      <ArticleTable articles={sortArticlesByManualOrder(grouped[parentName]['__direct__'])} />
-                    ) : (
-                      subCategories.filter(c => c !== '__direct__').map((categoryName) => {
-                        const categoryKey = `category-${categoryName}`;
-                        const isCatExpanded = expandedGroups[categoryKey];
-                        return (
-                          <div key={categoryKey} className={styles.nestedAccordionItem}>
-                            <button className={styles.nestedAccordionHeader} onClick={() => toggleGroup(categoryKey)}>
-                              <div className={styles.accordionHeaderRight}>
-                                <span className={styles.nestedAccordionTitle}>{categoryName}</span>
-                              </div>
-                              <span className={`${styles.accordionChevron} ${isCatExpanded ? styles.chevronOpen : ''}`}>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-                              </span>
-                            </button>
-                            {isCatExpanded && (
-                              <div className={styles.nestedAccordionContent}>
-                                <ArticleTable articles={sortArticlesByManualOrder(grouped[parentName][categoryName])} />
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {roots.map(root => renderGroup(root))}
         </div>
       )}
     </div>
