@@ -1,3 +1,4 @@
+import { sections } from '@/lib/garments';
 import { storeNavigation } from '@/lib/categories';
 import { getPool } from '@/lib/db.js';
 
@@ -71,6 +72,9 @@ export async function GET() {
           const store = await storeNavigation();
           if (!store) return null;
           store.subs.push({ id: 'kippot', slug: 'kippot', name: 'כיפות', custom_url: '/category/kippot' });
+          for (const [slug, name] of Object.entries(sections)) {
+            store.subs.push({ id: slug, slug, name, custom_url: '/category/' + slug });
+          }
           return { ...parent, custom_url: store.custom_url,
             subs: store.subs.map(({ id, name, slug, custom_url }) => ({ id, name, slug, custom_url })) };
         }

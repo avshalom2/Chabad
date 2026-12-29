@@ -1,3 +1,4 @@
+import { sections, garments } from '@/lib/garments';
 import { getPool } from '@/lib/db';
 import { origin } from '@/lib/seo';
 
@@ -14,6 +15,7 @@ export default async function sitemap() {
     WHERE is_active = TRUE AND COALESCE(custom_url, '') = ''
   `);
   const paths = ['/', '/shiurim', '/contact', '/donate', '/shabbat-times', '/category/kippot'];
+  paths.push(...Object.keys(sections).map(s => "/category/" + s), ...garments.map(p => "/shop/" + p.code));
   for (const { section, slug } of result.rows ?? result[0]) {
     if (slug && !/[/?#]/.test(slug)) paths.push('/' + section + '/' + encodeURIComponent(slug));
   }
