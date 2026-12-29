@@ -42,7 +42,7 @@ export const garments = [
     "brand": "משכן התכלת",
     "description": "טלית לבנה עם פסים שחורים. לבירור סוג הפתילים והקשירה פנו אלינו.",
     "sizes": "60 (M)",
-    "image": "/catalog/garments/T05.jpg",
+    "image": "/catalog/garments/T05.webp",
     "category": "tallitot"
   },
   {
