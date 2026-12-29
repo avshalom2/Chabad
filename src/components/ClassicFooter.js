@@ -47,7 +47,7 @@ export default function ClassicFooter({ contactEmail }) {
           <span><strong>בית חב״ד</strong><small>אזור התעשייה הרצליה פיתוח - משכית 22</small></span>
         </Link>
         <p className={styles.motto}>פותחים את הדלת. פותחים את הלב.</p>
-        <p className={styles.copyright}>© בית חב״ד אזור התעשייה הרצליה פיתוח · יחי המלך המשיח · <PrivacySettings /></p>
+        <p className={styles.copyright}>© בית חב״ד אזור התעשייה הרצליה פיתוח · יחי המלך המשיח · <Link href="/about/chabad-herzliya">אודותינו</Link> · <PrivacySettings /></p>
       </div>
     </div>
   </footer>;

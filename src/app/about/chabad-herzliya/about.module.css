@@ -1,0 +1,33 @@
+.page{background:#faf7f1;color:#38262b;font-size:18px;line-height:1.65}
+.wrap{width:min(1120px,90%);margin:auto}
+.hero{background:radial-gradient(ellipse at left,#79283f,#481020 80%);color:white;padding:clamp(34px,5vw,74px) 0}
+.hero .wrap,.visit{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:7%}
+.hero h1,.activities h2,.faq h2,.visit h2{font-size:clamp(30px,3.4vw,48px);line-height:1.2;margin:14px 0 22px;font-weight:500}
+.hero p,.visit p,.cards p{margin:0 0 16px}
+.hero small,.activities small,.visit small{font-size:16px;color:#88662e}
+.hero small,.sign{color:#edce98}
+.sign{justify-self:center;display:flex;flex-direction:column;align-items:center;border:1px solid #d8b67588;border-radius:160px 160px 0 0;padding:38px 24px 24px;width:min(100%,245px);font-size:22px}
+.sign img{width:42px;margin-bottom:12px;filter:brightness(0) invert(1)}
+.sign b{font:92px/1 Georgia;color:white;margin:4px 0 12px}
+.actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:24px 0 10px}
+.actions a,.cards a,.visit a,.faq a{color:#671932;font-weight:600}
+.hero .actions a{color:white}
+.actions a:first-child{padding:10px 20px;color:#45101e;background:#efce92;text-decoration:none}
+.anchor,.visit{scroll-margin-top:145px;margin-top:42px}
+.activities,.faq{padding:48px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards>div{background:white;border-top:2px solid #bc9e6d;padding:26px;display:flex;flex-direction:column}
+.cards h3{color:#651831;font-size:24px;margin:0 0 10px}
+.cards a{margin-top:auto}
+.visit{grid-template-columns:1fr 1fr;margin-top:0;border-block:1px solid #dbcdbd;padding:38px 0}
+.visit iframe{width:100%;height:360px;border:0}
+.faq details{padding:16px 0;border-bottom:1px solid #dbcdbd}
+.faq summary{cursor:pointer;color:#591b2c;font-weight:600}
+.faq details[open] summary{margin-bottom:10px}
+@media(max-width:800px){
+.hero .wrap,.cards,.visit{grid-template-columns:1fr;gap:18px}
+.sign{display:none}
+.visit iframe{height:260px}
+.actions{gap:12px;font-size:16px}
+.activities,.faq{padding:30px 0}
+}

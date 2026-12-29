@@ -17,7 +17,7 @@ export default function TefillinServices({ article, related }) {
       if (node.attribs?.['data-local-related']) {
         return related.length ? <section className="ts-more">
           <div><p className="ts-eyebrow">כאן בשבילכם, בכל שלב</p><h2>עוד בשירותי בית חב״ד</h2></div>
-          <div className="ts-more-links">{related.map(item => <Link key={item.id} href={`/articles/${item.slug}`}>{item.title}<span aria-hidden="true">↖</span></Link>)}</div>
+          <div className="ts-more-links"><Link href="/about/chabad-herzliya">הכירו את בית חב״ד הרצליה פיתוח<span aria-hidden="true">↖</span></Link>{related.map(item => <Link key={item.id} href={`/articles/${item.slug}`}>{item.title}<span aria-hidden="true">↖</span></Link>)}</div>
         </section> : <div className="ts-more" />;
       }
     },

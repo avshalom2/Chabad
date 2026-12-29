@@ -81,6 +81,7 @@ export default function ClassicHomepageHeader({ showStoreMenu = true, homeHeadin
       <Link href={learningHref}>לימוד יהדות</Link>
       {!!learning?.subs?.length && <div className={navigationStyles.dropdown}>{learningLinks(navigationStyles.subLink)}</div>}
     </div>}
+    <Link href="/about/chabad-herzliya">אודותינו</Link>
     <Link href={contactHref}>צור קשר</Link></>;
   const storeHref = store ? categoryHref(store) : '/category/store';
   const storeLinks = store?.subs?.map(sub => <Link key={sub.id} href={categoryHref(sub)} className={navigationStyles.subLink}>{sub.name}</Link>);
