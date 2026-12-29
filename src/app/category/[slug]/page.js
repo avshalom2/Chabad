@@ -1,3 +1,4 @@
+import productStyles from './products.module.css';
 import StoreTabs from "@/components/StoreTabs";
 import { getCurrentUserSession } from '@/lib/auth-session';
 import { notFound, redirect } from 'next/navigation';
@@ -58,10 +59,11 @@ export default async function CategoryPage({ params, searchParams }) {
     ? await getSiblingCategories(category.parent_id)
     : []);
 
+  const mezuzot = store?.subs.some(group => group.slug === 'tefillin-mezuzot' && group.id === category.parent_id);
   return (
-    <div className={styles.page}>
-      {/* Breadcrumb */}
-      <div className={styles.breadcrumb}>
+    <div className={mezuzot ? styles.mezuzot + " " + productStyles.storeListing : styles.page}>
+      {mezuzot ? <StoreTabs active="tefillin-mezuzot" /> : (
+        <div className={styles.breadcrumb}>
         <Link href="/">ראשי</Link>
         {category.parentCategory && (
           <>
@@ -74,8 +76,7 @@ export default async function CategoryPage({ params, searchParams }) {
         <span> « </span>
         <span>{category.name}</span>
       </div>
-
-      {store?.subs.some(group => group.slug === "tefillin-mezuzot" && group.id === category.parent_id) && <StoreTabs active="tefillin-mezuzot" />}
+      )}
       {/* Category Header */}
       <div className={styles.categoryHeader}>
         <h1>{category.name}</h1>
@@ -99,6 +100,7 @@ export default async function CategoryPage({ params, searchParams }) {
                 <Link
                   key={sibling.id}
                   href={categoryHref(sibling)}
+                  scroll={!mezuzot}
                   className={`${styles.siblingPill} ${isActive ? styles.activeSiblingPill : ''}`}
                   aria-current={isActive ? 'page' : undefined}
                 >

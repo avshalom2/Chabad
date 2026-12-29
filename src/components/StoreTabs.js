@@ -7,6 +7,7 @@ const categories = { 'tefillin-mezuzot': 'מזוזות', kippot: 'כיפות', .
 export default function StoreTabs({active}) {
   return <div role="navigation" aria-label="קטגוריות בחנות" className={s.tabs} dir="rtl">
     {Object.entries(categories).map(([slug, label]) =>
-      <Link key={slug} href={'/category/'+slug} aria-current={slug===active?'true':undefined}>{label}</Link>)}
+      <Link key={slug} href={slug === 'tefillin-mezuzot' ? '/category/plastic-mezuzot' : '/category/' + slug} scroll={false}
+        aria-current={slug===(active==='tefillin-mezuzot'?'tefillin-mezuzot':active)?'true':undefined}>{label}</Link>)}
   </div>;
 }

@@ -823,3 +823,19 @@
 .articlesGrid.singleColumnGrid {
   grid-template-columns: 1fr;
 }
+
+.mezuzot {
+  width: min(92%, 1150px);
+  margin: 32px auto 70px;
+  direction: rtl;
+}
+.mezuzot .categoryHeader {
+  border-bottom: 2px solid #bd9148;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+.mezuzot .categoryHeader h1 {
+  color: #661932;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+}
