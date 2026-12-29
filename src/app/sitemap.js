@@ -13,7 +13,7 @@ export default async function sitemap() {
     SELECT 'category', slug FROM categories
     WHERE is_active = TRUE AND COALESCE(custom_url, '') = ''
   `);
-  const paths = ['/', '/shiurim', '/contact', '/donate', '/shabbat-times'];
+  const paths = ['/', '/shiurim', '/contact', '/donate', '/shabbat-times', '/category/kippot'];
   for (const { section, slug } of result.rows ?? result[0]) {
     if (slug && !/[/?#]/.test(slug)) paths.push('/' + section + '/' + encodeURIComponent(slug));
   }

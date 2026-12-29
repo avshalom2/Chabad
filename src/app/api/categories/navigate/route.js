@@ -70,6 +70,7 @@ export async function GET() {
         if (parent.slug === 'store') {
           const store = await storeNavigation();
           if (!store) return null;
+          store.subs.push({ id: 'kippot', slug: 'kippot', name: 'כיפות', custom_url: '/category/kippot' });
           return { ...parent, custom_url: store.custom_url,
             subs: store.subs.map(({ id, name, slug, custom_url }) => ({ id, name, slug, custom_url })) };
         }
