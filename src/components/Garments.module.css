@@ -11,7 +11,7 @@
 .page article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;margin-top:24px;padding:4%}
 .page article h1{line-height:1.2;border-bottom:2px solid #c49a55;padding-bottom:18px}
 .page article p{margin:16px 0}
-.page .wa{display:block;width:fit-content;background:#10674d;color:white;margin:20px 0 10px}
+.page .wa{border-radius:24px;padding:8px 22px;border:1px solid #dacabd;display:block;width:fit-content;background:#10674d;color:white;margin:20px 0 10px}
 .page .back{display:block;margin-top:18px}
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
