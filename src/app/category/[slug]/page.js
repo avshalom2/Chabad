@@ -1,3 +1,4 @@
+import StoreTabs from "@/components/StoreTabs";
 import { getCurrentUserSession } from '@/lib/auth-session';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -74,6 +75,7 @@ export default async function CategoryPage({ params, searchParams }) {
         <span>{category.name}</span>
       </div>
 
+      {store?.subs.some(group => group.slug === "tefillin-mezuzot" && group.id === category.parent_id) && <StoreTabs active="tefillin-mezuzot" />}
       {/* Category Header */}
       <div className={styles.categoryHeader}>
         <h1>{category.name}</h1>

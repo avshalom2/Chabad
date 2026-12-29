@@ -1,3 +1,4 @@
+import StoreTabs from "@/components/StoreTabs";
 import ProductInquiry from '@/components/ProductInquiry';
 import { productSku } from '@/lib/product-inquiry';
 import { cache } from 'react';
@@ -44,6 +45,7 @@ async function Product({ article, categories }) {
       {path.map(cat => <span key={cat.id}> / <Link href={`/category/${cat.slug}`}>{cat.name}</Link></span>)}
       <span> / {sku || article.title}</span>
     </nav>
+    {path.some(cat => cat.slug === "tefillin-mezuzot") && <StoreTabs active="tefillin-mezuzot" />}
     <div className={product.layout}>
       <ProductPhotos photos={photos} title={article.title} />
       <section className={product.info}>

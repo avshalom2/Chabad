@@ -1,3 +1,4 @@
+import StoreTabs from "@/components/StoreTabs";
 import Link from 'next/link';
 import { garments, sections } from '@/lib/garments';
 import { origin } from '@/lib/seo';
@@ -5,11 +6,7 @@ import s from './Garments.module.css';
 
 function Frame({category, children}) {
   return <main className={s.page} dir="rtl">
-    <nav aria-label="קטגוריות בחנות">
-      <Link href="/category/store">חנות חב״ד</Link>
-      {Object.entries(sections).map(([slug,name]) =>
-        <Link key={slug} aria-current={category === slug ? 'true' : undefined} href={'/category/'+slug}>{name}</Link>)}
-    </nav>
+    <StoreTabs active={category} />
     {children}
   </main>;
 }
