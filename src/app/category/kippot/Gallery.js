@@ -16,7 +16,6 @@ export default function Gallery(){
   const dialog = useRef(null);
   const touch = useRef(null);
   const [index,setIndex] = useState(-1);
-  const [original,setOriginal] = useState(false);
   const [side,setSide] = useState(false);
   const item = models[index];
 
@@ -42,7 +41,6 @@ export default function Gallery(){
     history.replaceState(history.state,'',url);
     setIndex(i);
     setSide(false);
-    if(i<0) setOriginal(false);
   }
   const step = delta=>select((index+delta+models.length)%models.length);
   const message = item && `שלום, אשמח לברר מחיר וזמינות של כיפה מדגם ${item.code}\nhttps://www.chabadmaskit.org.il/category/kippot?model=${item.code}`;
@@ -59,7 +57,7 @@ export default function Gallery(){
         <header className={s.row}><strong aria-live="polite">דגם {item.code}</strong>
           <button aria-label="סגירה" onClick={()=>select(-1)}>×</button></header>
         <img key={item.code} className={s.photo} alt={item.alt}
-          src={path+(side?item.side:item.id)+(original?'.jpg':'.webp')}
+          src={path+(side?item.side:item.id)+'.webp'}
           onTouchStart={e=>{touch.current=e.touches[0]}}
           onTouchEnd={e=>{
             if(!touch.current)return;
@@ -69,7 +67,6 @@ export default function Gallery(){
           }}/>
         <div className={s.row}>
           <button aria-label="לדגם הקודם" onClick={()=>step(-1)}>→</button>
-          <button onClick={()=>setOriginal(!original)}>{original?'רקע לבן':'צילום מקורי'}</button>
           {item.side && <button onClick={()=>setSide(!side)}>זווית נוספת</button>}
           <button aria-label="לדגם הבא" onClick={()=>step(1)}>←</button>
         </div>
