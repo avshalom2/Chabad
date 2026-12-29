@@ -4,6 +4,5 @@
 .tabs a[aria-current]{background:#661934;color:white;border-color:#661934}
 @media(max-width:700px){
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:16px}
-.tabs span{grid-column:1/-1;font-size:18px;margin-bottom:4px}
 .tabs a[href]{padding:9px 0}
 }
