@@ -1,3 +1,4 @@
+import chapterTwelveB from './transcripts/gmjSh9LgVEY.json' with { type: 'json' };
 import chapterEleven from './transcripts/8SrggXWGqRk.json' with { type: 'json' };
 import chapterTenC from './transcripts/O5apuEbvmgY.json' with { type: 'json' };
 import partC from "./transcripts/Jn8kGjTad9I.json" with { type: "json" };
@@ -15,6 +16,7 @@ const partBPassages = [
 ];
 
 const lessons = {
+  gmjSh9LgVEY: { chapter: 'י״ב', cues: chapterTwelveB, passages: [0, 5, 12, 16, 20, 24, 25, 47, 53].map(from => [[from]]) },
   '8SrggXWGqRk': { chapter: 'י״א', cues: chapterEleven, passages: [0, 18, 21, 25, 28, 33, 38, 41, 45, 56, 59, 62, 67, 69].map(from => [[from]]) },
   O5apuEbvmgY: { chapter: 'י׳', cues: chapterTenC, passages: [0, 4, 9, 13, 23, 29, 34, 39, 42].map(from => [[from]]) },
   ScKwadBzjLU: { cues: partB, passages: partBPassages },
