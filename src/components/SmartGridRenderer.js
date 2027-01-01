@@ -20,6 +20,7 @@ import ClassicContactSection from './ClassicContactSection';
 import ClassicOpeningSection from './ClassicOpeningSection';
 import BodyOpeningIntro from './BodyOpeningIntro';
 import HomepageShabbatBar from './HomepageShabbatBar';
+import WeeklyReading from './WeeklyReading';
 import ClassicLearningSection from './ClassicLearningSection';
 import classicStyles from './ClassicHomepage.module.css';
 import ClassicHomepageHeader, { classicFontClasses } from './ClassicHomepageHeader';
@@ -113,6 +114,7 @@ export default function SmartGridRenderer({ config, previewWidth = null }) {
           {getSmartGridControlType(control) === 'weekly-prayers' ? <WeeklyPrayerBox /> : <StoreHoursBar variant="classic" mobileCompact />}
         </div>)}
         {opening.some(control => getSmartGridControlType(control) === 'weekly-prayers') && <HomepageShabbatBar />}
+        <WeeklyReading />
       </div>
       <SmartGridRenderer config={{ ...config, design: undefined, shellAnchors: true, joinArticleCards: true, controls: remaining }} previewWidth={previewWidth} />
       {learningControls.length > 0 && <div className={`${classicStyles.page} ${classicFontClasses} ${styles.bodyLearning}`} data-body-learning hidden={learningControls.every(control => hiddenControls.has(control.id))}>

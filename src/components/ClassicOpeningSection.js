@@ -3,6 +3,7 @@
 import { siteConfig } from '@/lib/site-config';
 import styles from './ClassicHomepage.module.css';
 import HomepageShabbatBar from './HomepageShabbatBar';
+import WeeklyReading from './WeeklyReading';
 
 export default function ClassicOpeningSection({ prayers, store }) {
   return <section className={styles.timesSection} id="classic-times" aria-label="שעות פתיחה ותפילות">
@@ -15,5 +16,6 @@ export default function ClassicOpeningSection({ prayers, store }) {
     <div className={styles.prayers} data-opening-prayers>{prayers}</div>
     <div className={styles.store} data-store-hours>{store}</div>
     <HomepageShabbatBar />
+    <WeeklyReading />
   </section>;
 }

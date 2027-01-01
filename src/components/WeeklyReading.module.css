@@ -1,4 +1,4 @@
-.card {display:flex;align-items:center;gap:4%;margin:32px auto;background:#fffaf2;color:#481628;border:1px solid #e7d6bd;border-radius:20px;overflow:hidden}
+.card {display:flex;align-items:center;gap:4%;grid-column:1 / -1;min-width:0;margin:0;background:#fffaf2;color:#481628;border:1px solid #e7d6bd;border-radius:20px;overflow:hidden}
 .card img {width:34%;align-self:stretch;object-fit:cover;min-height:0}
 .card div {padding:26px 4%;flex:1}
 .card h3 {font-size:clamp(24px,2.3vw,36px);line-height:1.2;margin:12px 0}
