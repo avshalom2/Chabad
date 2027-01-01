@@ -218,9 +218,9 @@ export default function CategoryContent({ category, mainArticle, articles, total
                       <Link href={`/articles/${article.slug}`}>{article.title}</Link>
                     </h2>
                     <div className={styles.descriptionRow}>
-                      {article.short_description_image_url && (
+                      {(article.short_description_image_url || (category.slug === 'weekly-torah-portion' && article.featured_image)) && (
                         <Link href={`/articles/${article.slug}`} className={styles.imageLink}>
-                          <img src={article.short_description_image_url} alt={article.title} className={styles.articleImage} />
+                          <img src={article.short_description_image_url || article.featured_image} alt={article.title} className={styles.articleImage} />
                         </Link>
                       )}
                       {article.short_description && (
