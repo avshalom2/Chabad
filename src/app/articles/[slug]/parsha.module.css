@@ -27,3 +27,4 @@
   .hero p { max-width:100%; }
   .hero h1 { font-size:clamp(30px,8.6vw,46px); margin:14px 0; }
 }
+.cover{display:block;width:min(88%,730px);margin:32px auto 0;border-radius:18px}.paper nav{flex-wrap:wrap;align-items:center}.paper nav .share{background:#11644e;color:white;padding:11px 21px;border-radius:24px}

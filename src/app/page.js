@@ -1,3 +1,5 @@
+import { WeeklyProvider } from '@/components/WeeklyReading';
+import pool from '@/lib/db.pg';
 import { homepageSchema, origin } from '@/lib/seo';
 import { getInitialStoreHours } from '@/lib/store-hours-cache';
 import { getInitialWeeklyPrayerSchedule } from '@/lib/weekly-prayers-cache';
@@ -62,6 +64,7 @@ export default async function MainPage() {
 
   const [initialPrayerSchedule, initialStoreHours] = await Promise.all([prayerSchedulePromise, storeHoursPromise]);
 
+  const weekly = await pool.query(`SELECT a.title,a.slug,a.short_description,a.featured_image FROM articles a JOIN categories c ON a.category_id=c.id WHERE c.slug='weekly-torah-portion' AND c.is_active AND a.status='published' AND a.published_at <= NOW() ORDER BY a.published_at DESC,a.id DESC LIMIT 1`).then(result => result.rows[0]).catch(error => { console.warn("Weekly reading unavailable",error.message); return null; });
   return (
     <main className={styles.main}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{
@@ -69,7 +72,7 @@ export default async function MainPage() {
       }} />
       {/* ACTIVE TEMPLATE (from hp_templates) */}
       {activeTemplate && activeTemplate.html ? (
-        <TemplateRenderer initialPrayerSchedule={initialPrayerSchedule} initialStoreHours={initialStoreHours} html={activeTemplate.html} mobileControlOrder={mobileControlOrder} />
+        <WeeklyProvider item={weekly}><TemplateRenderer initialPrayerSchedule={initialPrayerSchedule} initialStoreHours={initialStoreHours} html={activeTemplate.html} mobileControlOrder={mobileControlOrder} /></WeeklyProvider>
       ) : (
         /* LEGACY DYNAMIC PAGE CONTENT (from PageBuilder) */
         homepageContent ? (

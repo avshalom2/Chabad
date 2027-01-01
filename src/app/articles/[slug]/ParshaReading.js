@@ -1,3 +1,4 @@
+import { origin } from '@/lib/seo';
 import Link from 'next/link';
 import styles from './parsha.module.css';
 
@@ -16,13 +17,15 @@ export default function ParshaReading({ article, related }) {
             d={`M-5 ${300+i*10} Q178 ${122+i*13} 490 ${155+i*6}`} />)}
         </svg>
         <div>
-          <Link href={archive}>פרשת השבוע בראי החסידות</Link>
+          <Link href={archive}>דבר הרב לשבת · פרשת השבוע</Link>
           <h1>{portion} <em>{question}</em></h1>
           <p>{article.short_description}</p>
         </div>
       </header>
+      {article.featured_image && <img className={styles.cover} src={article.featured_image} alt="" />}
       <div className={styles.reading} dangerouslySetInnerHTML={{__html: article.content}} />
     </article>
+    <nav aria-label="שיתוף וזמנים"><a className={styles.share} href={"https://wa.me/?text="+encodeURIComponent(article.title+"\n"+origin+"/articles/"+article.slug)}>שיתוף בוואטסאפ</a><Link href="/shabbat-times">זמני השבת בהרצליה ←</Link></nav>
     <nav aria-label="עוד בפרשת השבוע">
       <Link href={archive}>לכל הפרשות ←</Link>
       {related.slice(0, 1).map(item => <Link key={item.id} href={'/articles/'+item.slug}>{item.title} ←</Link>)}
